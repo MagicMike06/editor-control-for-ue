@@ -1,0 +1,48 @@
+# Package type. Must be plugin4 for plugins.
+type: plugin4
+
+# Unique plugin identifier. Must not change once published.
+name: UnrealEditorControls
+
+displayName: Editor Controls for Unreal
+
+description: >
+  Unreal Editor actions with icons for MX Creative Console, Actions Ring and Loupedeck devices —
+  Play / Simulate, Live Coding, viewport views and view modes, transform tools and snapping, actors,
+  selection, camera bookmarks, files and editor windows. Follows the shortcuts you set in Unreal.
+  Ready-made profiles for MX Keypad, MX Creative Dialpad and the Actions Ring. With the optional
+  Editor Controls Bridge plugin in your project, keys show live editor state and work while Unreal is
+  in the background, a Levels folder lists your maps, and MX Master 4 vibrates on play, Live Coding,
+  shader and error events.
+
+pluginFileName: UnrealEditorControlsPlugin.dll
+
+version: 0.3.0
+
+author: Mike
+
+pluginFolderWin: bin
+pluginFolderMac: bin
+
+supportedDevices:
+    - LoupedeckCtFamily
+    - LogitechCreativeFamily
+
+pluginCapabilities:
+    # Application plugin bound to the Unreal Editor (see UnrealEditorControlsApplication).
+    - HasApplication
+    # Actions send keyboard shortcuts to the Unreal Editor.
+    - ActivatesApplication
+    # Haptic events for MX Master 4 (events/extra/eventMapping.yaml).
+    - HasHapticMapping
+
+# How Options+ recognizes an installed Unreal Editor.
+applicationPatterns:
+    processNamePattern: ^(UnrealEditor|UE4Editor)$
+    bundleNamePattern: ^com\.epicgames\.UnrealEditor$
+    executablePathPattern: \\Binaries\\Win64\\(UnrealEditor|UE4Editor)\.exe$
+
+# 6.4 is the first Logi Plugin Service on .NET 10.
+minimumLoupedeckVersion: 6.4
+
+license: MIT

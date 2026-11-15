@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Loupedeck.UnrealEditorControlsPlugin</RootNamespace>
+    <AssemblyName>UnrealEditorControlsPlugin</AssemblyName>
+
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+    <PluginApiDir Condition="$(OS) == 'Windows_NT'">C:\Program Files\Logi\LogiPluginService\</PluginApiDir>
+    <PluginApiDir Condition="$(OS) != 'Windows_NT'">/Applications/Utilities/LogiPluginService.app/Contents/MonoBundle/</PluginApiDir>
+
+    <PluginDir Condition="$(OS) == 'Windows_NT'">$(LocalAppData)\Logi\LogiPluginService\Plugins\</PluginDir>
+    <PluginDir Condition="$(OS) != 'Windows_NT'">$(HOME)/Library/Application Support/Logi/LogiPluginService/Plugins/</PluginDir>
+
+    
+    <BaseOutputPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\bin\'))</BaseOutputPath>
+    <OutputPath>$(BaseOutputPath)$(Configuration)\bin\</OutputPath>
+
+    <!-- Plugin name in LoupedeckPackage.yaml: the dev link and the reload URL use it. -->
+    <PluginShortName>UnrealEditorControls</PluginShortName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Provided by Logi Plugin Service at runtime. -->
+    <Reference Include="PluginApi">
+      <HintPath>$(PluginApiDir)PluginApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Action icons, recoloured at runtime by KeyRenderer for keys that show editor state. -->
+    <EmbeddedResource Include="package\actionicons\Loupedeck.UnrealEditorControlsPlugin.*.svg"
+                      LogicalName="icons.$([System.String]::Copy('%(Filename)').Replace('Loupedeck.UnrealEditorControlsPlugin.', '')).svg" />
+  </ItemGroup>
+
+  <!-- Package files (metadata, icons, profiles) next to bin/, as Logi Plugin Service expects. -->
+  <Target Name="CopyPackage" AfterTargets="PostBuildEvent">
+    <ItemGroup>
+      <PackageFiles Include="package\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PackageFiles)" DestinationFolder="$(OutputPath)..\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- Debug only: point Logi Plugin Service at this build and ask it to reload the plugin. -->
+  <Target Name="LinkAndReload" AfterTargets="CopyPackage" Condition="'$(Configuration)' == 'Debug'">
+    <WriteLinesToFile File="$(PluginDir)$(PluginShortName).link" Lines="$(BaseOutputPath)$(Configuration)\" Overwrite="true" />
+    <Message Text="Plugin link: $(PluginDir)$(PluginShortName).link" Importance="High" />
+    <Exec Condition="$(OS) == 'Windows_NT'" Command="start loupedeck:plugin/$(PluginShortName)/reload" ContinueOnError="true" />
+    <Exec Condition="$(OS) != 'Windows_NT'" Command="open loupedeck:plugin/$(PluginShortName)/reload" ContinueOnError="true" />
+  </Target>
+
+  <Target Name="PluginClean" AfterTargets="CoreClean">
+    <Delete Condition="'$(Configuration)' == 'Debug'" Files="$(PluginDir)$(PluginShortName).link" />
+    <RemoveDir Directories="$(OutputPath)..\" />
+  </Target>
+
+</Project>

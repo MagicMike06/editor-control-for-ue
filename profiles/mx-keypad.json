@@ -1,0 +1,62 @@
+{
+  "device": "Loupedeck70",
+  "file": "DefaultProfile70.lp5",
+  "pages": [
+    {
+      "name": "Play & Build",
+      "keys": [
+        "PlayCommand", "SimulateCommand", "StopCommand",
+        "PlayPauseCommand", "PossessEjectCommand", "LiveCodingCommand",
+        "UndoCommand", "RedoCommand", "SaveAllCommand"
+      ]
+    },
+    {
+      "name": "Transform",
+      "keys": [
+        "SelectModeCommand", "TranslateModeCommand", "RotateModeCommand",
+        "ScaleModeCommand", "CoordSystemCommand", "ToggleSnapCommand",
+        "GridSizeDownCommand", "GridSizeUpCommand", "SnapToFloorCommand"
+      ]
+    },
+    {
+      "name": "Actors",
+      "keys": [
+        "DuplicateCommand", "DeleteCommand", "GroupCommand",
+        "UngroupCommand", "FocusSelectedCommand", "ToggleVisibilityCommand",
+        "ShowAllCommand", "BrowseToAssetCommand", "EditAssetCommand"
+      ]
+    },
+    {
+      "name": "Viewport",
+      "keys": [
+        "LitModeCommand", "UnlitModeCommand", "WireframeModeCommand",
+        "PerspectiveViewCommand", "TopViewCommand", "FrontViewCommand",
+        "GameViewCommand", "ImmersiveCommand", "RealtimeCommand"
+      ]
+    },
+    {
+      "name": "Live",
+      "keys": [
+        "ErrorsCommand", "RecompileShadersCommand", "TimeDilationNormalCommand",
+        "AdvanceFrameCommand", "SlowDownCommand", "SpeedUpCommand",
+        "GridSnapCommand", "RotationSnapCommand", "ScaleSnapCommand"
+      ]
+    },
+    {
+      "name": "Project",
+      "keys": [
+        "ProjectToolsFolder", "RecentAssetsFolder", "LevelsFolder",
+        "LiveCodingCommand", "TraceCommand", "OpenAssetCommand",
+        "BrowseToAssetCommand", "ContentDrawerCommand", "SaveAllCommand"
+      ]
+    },
+    {
+      "name": "Windows",
+      "keys": [
+        "ContentDrawerCommand", "ContentBrowserCommand", "OutputLogCommand",
+        "ConsoleCommand", "OpenAssetCommand", "OpenLevelCommand",
+        "ProjectSettingsCommand", "EditorPreferencesCommand", "TabNavigationCommand"
+      ]
+    }
+  ]
+}

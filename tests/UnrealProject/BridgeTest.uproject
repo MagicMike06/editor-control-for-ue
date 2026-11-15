@@ -1,0 +1,16 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Test project for the Editor Controls bridge plugin",
+	"Modules": [
+		{
+			"Name": "BridgeTestEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{ "Name": "EditorControlsBridge", "Enabled": true }
+	]
+}

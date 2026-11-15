@@ -1,0 +1,28 @@
+{
+  "device": "Loupedeck72",
+  "file": "DefaultProfile72.lp5",
+  "pages": [
+    {
+      "name": "Main",
+      "keys": [
+        "PlayCommand", "StopCommand", "LiveCodingCommand", "FocusSelectedCommand",
+        "SaveAllCommand", "ProjectToolsFolder",
+        {
+          "folder": "Actors", "icon": "box-multiple",
+          "keys": [
+            "DuplicateCommand", "DeleteCommand", "GroupCommand", "UngroupCommand",
+            "SnapToFloorCommand", "ToggleVisibilityCommand", "BrowseToAssetCommand", "EditAssetCommand"
+          ]
+        },
+        {
+          "folder": "Viewport", "icon": "perspective",
+          "keys": [
+            "LitModeCommand", "UnlitModeCommand", "WireframeModeCommand", "GameViewCommand",
+            "PerspectiveViewCommand", "TopViewCommand", "FrontViewCommand", "ImmersiveCommand"
+          ]
+        }
+      ]
+    }
+  ],
+  "dials": [null, null, null, null, null, null, null, null]
+}

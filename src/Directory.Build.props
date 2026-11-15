@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Must be set before Microsoft.Common.props is imported. -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

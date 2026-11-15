@@ -1,0 +1,16 @@
+# Haptic waveforms for MX Master 4, per event raised by HapticFeedback.cs. Users can change them in Logi Options+.
+haptics:
+  playStarted:
+    DEFAULT: sharp_state_change
+  playStopped:
+    DEFAULT: damp_state_change
+  liveCodingSucceeded:
+    DEFAULT: completed
+  liveCodingFailed:
+    DEFAULT: angry_alert
+  shadersCompiled:
+    DEFAULT: jingle
+  newError:
+    DEFAULT: knock
+  testVibration:
+    DEFAULT: happy_alert

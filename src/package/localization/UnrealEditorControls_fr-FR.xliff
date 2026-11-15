@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2">
+  <file original="$UnrealEditorControls___@general" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <header>
+      <generator>LogiPluginService 6.4.2.3414</generator>
+      <timestamp>2026-11-15T04-19-59-130</timestamp>
+      <computer>25b2730026c31f24b98fbc60f4e0debc7462eb3367258471c0f544ba16f3d720</computer>
+    </header>
+    <body>
+      <group id="@general">
+        <trans-unit id="$UnrealEditorControls___General___ResetDisplayNameTemplate" translate="yes">
+          <source>Reset %</source>
+          <target>Réinitialiser %</target>
+        </trans-unit>
+      </group>
+      <group id="@modes">
+        <trans-unit id="$UnrealEditorControls___ModeName___main" translate="yes">
+          <source>Main</source>
+          <target>Principal</target>
+        </trans-unit>
+      </group>
+      <group id="@resources" />
+    </body>
+  </file>
+  <file original="$UnrealEditorControls___main" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <group id="@commands">
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.DuplicateCommand" translate="yes">
+          <source>Duplicate</source>
+          <target>Dupliquer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.DuplicateCommand###description" translate="yes">
+          <source>Ctrl+D</source>
+          <target>Ctrl+D</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.DeleteCommand" translate="yes">
+          <source>Delete</source>
+          <target>Supprimer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RenameCommand" translate="yes">
+          <source>Rename</source>
+          <target>Renommer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RenameCommand###description" translate="yes">
+          <source>F2</source>
+          <target>F2</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GroupCommand" translate="yes">
+          <source>Group</source>
+          <target>Grouper</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GroupCommand###description" translate="yes">
+          <source>Ctrl+G</source>
+          <target>Ctrl+G</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UngroupCommand" translate="yes">
+          <source>Ungroup</source>
+          <target>Dégrouper</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UngroupCommand###description" translate="yes">
+          <source>Shift+G</source>
+          <target>Maj+G</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.AttachCommand" translate="yes">
+          <source>Attach</source>
+          <target>Attacher</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.AttachCommand###description" translate="yes">
+          <source>Alt+B · to the last selected actor</source>
+          <target>Alt+B · au dernier acteur sélectionné</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ToggleVisibilityCommand" translate="yes">
+          <source>Hide / Show</source>
+          <target>Masquer / Afficher</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ToggleVisibilityCommand###description" translate="yes">
+          <source>H</source>
+          <target>H</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ShowAllCommand" translate="yes">
+          <source>Show All</source>
+          <target>Tout afficher</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ShowAllCommand###description" translate="yes">
+          <source>Ctrl+H</source>
+          <target>Ctrl+H</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.EditAssetCommand" translate="yes">
+          <source>Edit Asset</source>
+          <target>Éditer l'asset</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.EditAssetCommand###description" translate="yes">
+          <source>Ctrl+E</source>
+          <target>Ctrl+E</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrowseToAssetCommand" translate="yes">
+          <source>Browse To Asset</source>
+          <target>Voir l'asset</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrowseToAssetCommand###description" translate="yes">
+          <source>Ctrl+B</source>
+          <target>Ctrl+B</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ActorDetailsCommand" translate="yes">
+          <source>Actor Details</source>
+          <target>Détails de l'acteur</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ActorDetailsCommand###description" translate="yes">
+          <source>F4</source>
+          <target>F4</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectAllCommand" translate="yes">
+          <source>Select All</source>
+          <target>Tout sélectionner</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectAllCommand###description" translate="yes">
+          <source>Ctrl+A</source>
+          <target>Ctrl+A</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectNoneCommand" translate="yes">
+          <source>Select None</source>
+          <target>Désélectionner</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectNoneCommand###description" translate="yes">
+          <source>Esc</source>
+          <target>Échap</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectSameClassCommand" translate="yes">
+          <source>Same Class</source>
+          <target>Même classe</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectSameClassCommand###description" translate="yes">
+          <source>Ctrl+Shift+A</source>
+          <target>Ctrl+Maj+A</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectChildrenCommand" translate="yes">
+          <source>Select Children</source>
+          <target>Enfants</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectChildrenCommand###description" translate="yes">
+          <source>Ctrl+Alt+D</source>
+          <target>Ctrl+Alt+D</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectDescendantsCommand" translate="yes">
+          <source>Descendants</source>
+          <target>Descendants</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectDescendantsCommand###description" translate="yes">
+          <source>Ctrl+Shift+D</source>
+          <target>Ctrl+Maj+D</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.JumpToBookmarkCommand" translate="yes">
+          <source>Jump To Bookmark</source>
+          <target>Aller au signet</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.JumpToBookmarkCommand###description" translate="yes">
+          <source>Moves the viewport camera to a saved bookmark (0–9)</source>
+          <target>Place la caméra du viewport sur un signet enregistré (0–9)</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SetBookmarkCommand" translate="yes">
+          <source>Set Bookmark</source>
+          <target>Créer un signet</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SetBookmarkCommand###description" translate="yes">
+          <source>Saves the viewport camera as a bookmark (Ctrl+0–9)</source>
+          <target>Enregistre la caméra du viewport comme signet (Ctrl+0–9)</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LiveCodingCommand" translate="yes">
+          <source>Live Coding</source>
+          <target>Live Coding</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LiveCodingCommand###description" translate="yes">
+          <source>Ctrl+Alt+F11 · Live Coding enabled</source>
+          <target>Ctrl+Alt+F11 · Live Coding activé</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CompileBlueprintCommand" translate="yes">
+          <source>Compile Blueprint</source>
+          <target>Compiler le Blueprint</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CompileBlueprintCommand###description" translate="yes">
+          <source>F7 · in the Blueprint editor</source>
+          <target>F7 · dans l'éditeur Blueprint</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RecompileShadersCommand" translate="yes">
+          <source>Recompile Shaders</source>
+          <target>Recompiler les shaders</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RecompileShadersCommand###description" translate="yes">
+          <source>Ctrl+Shift+.</source>
+          <target>Ctrl+Maj+.</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BuildLightingCommand" translate="yes">
+          <source>Build Lighting</source>
+          <target>Calculer l'éclairage</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BuildLightingCommand###description" translate="yes">
+          <source>Ctrl+Shift+;</source>
+          <target>Ctrl+Maj+;</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ProfileGpuCommand" translate="yes">
+          <source>Profile GPU</source>
+          <target>Profiler le GPU</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ProfileGpuCommand###description" translate="yes">
+          <source>Ctrl+Shift+,</source>
+          <target>Ctrl+Maj+,</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ErrorsCommand" translate="yes">
+          <source>Errors</source>
+          <target>Erreurs</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ErrorsCommand###description" translate="yes">
+          <source>Counts errors in the Output Log; press to open it and reset the count · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Compte les erreurs de l'Output Log ; appui pour l'ouvrir et remettre à zéro · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UndoCommand" translate="yes">
+          <source>Undo</source>
+          <target>Annuler</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UndoCommand###description" translate="yes">
+          <source>Ctrl+Z</source>
+          <target>Ctrl+Z</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RedoCommand" translate="yes">
+          <source>Redo</source>
+          <target>Rétablir</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RedoCommand###description" translate="yes">
+          <source>Ctrl+Y</source>
+          <target>Ctrl+Y</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CutCommand" translate="yes">
+          <source>Cut</source>
+          <target>Couper</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CutCommand###description" translate="yes">
+          <source>Ctrl+X</source>
+          <target>Ctrl+X</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CopyCommand" translate="yes">
+          <source>Copy</source>
+          <target>Copier</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CopyCommand###description" translate="yes">
+          <source>Ctrl+C</source>
+          <target>Ctrl+C</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PasteCommand" translate="yes">
+          <source>Paste</source>
+          <target>Coller</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PasteCommand###description" translate="yes">
+          <source>Ctrl+V</source>
+          <target>Ctrl+V</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SaveCommand" translate="yes">
+          <source>Save Level</source>
+          <target>Enregistrer le niveau</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SaveCommand###description" translate="yes">
+          <source>Ctrl+S</source>
+          <target>Ctrl+S</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SaveAllCommand" translate="yes">
+          <source>Save All</source>
+          <target>Tout enregistrer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SaveAllCommand###description" translate="yes">
+          <source>Ctrl+Shift+S</source>
+          <target>Ctrl+Maj+S</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NewLevelCommand" translate="yes">
+          <source>New Level</source>
+          <target>Nouveau niveau</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NewLevelCommand###description" translate="yes">
+          <source>Ctrl+N</source>
+          <target>Ctrl+N</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OpenLevelCommand" translate="yes">
+          <source>Open Level</source>
+          <target>Ouvrir un niveau</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OpenLevelCommand###description" translate="yes">
+          <source>Ctrl+O</source>
+          <target>Ctrl+O</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OpenAssetCommand" translate="yes">
+          <source>Open Asset</source>
+          <target>Ouvrir un asset</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OpenAssetCommand###description" translate="yes">
+          <source>Ctrl+P</source>
+          <target>Ctrl+P</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ContentDrawerCommand" translate="yes">
+          <source>Content Drawer</source>
+          <target>Content Drawer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ContentDrawerCommand###description" translate="yes">
+          <source>Ctrl+Space</source>
+          <target>Ctrl+Espace</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ContentBrowserCommand" translate="yes">
+          <source>Content Browser</source>
+          <target>Content Browser</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ContentBrowserCommand###description" translate="yes">
+          <source>Ctrl+Shift+F</source>
+          <target>Ctrl+Maj+F</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ConsoleCommand" translate="yes">
+          <source>Console</source>
+          <target>Console</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ConsoleCommand###description" translate="yes">
+          <source>`</source>
+          <target>`</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OutputLogCommand" translate="yes">
+          <source>Output Log</source>
+          <target>Output Log</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OutputLogCommand###description" translate="yes">
+          <source>Alt+`</source>
+          <target>Alt+`</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ProjectSettingsCommand" translate="yes">
+          <source>Project Settings</source>
+          <target>Paramètres du projet</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ProjectSettingsCommand###description" translate="yes">
+          <source>Ctrl+Alt+P</source>
+          <target>Ctrl+Alt+P</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.EditorPreferencesCommand" translate="yes">
+          <source>Preferences</source>
+          <target>Préférences</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.EditorPreferencesCommand###description" translate="yes">
+          <source>Ctrl+Alt+E</source>
+          <target>Ctrl+Alt+E</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TabNavigationCommand" translate="yes">
+          <source>Switch Tab</source>
+          <target>Changer d'onglet</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TabNavigationCommand###description" translate="yes">
+          <source>Ctrl+Tab</source>
+          <target>Ctrl+Tab</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.FullscreenCommand" translate="yes">
+          <source>Fullscreen</source>
+          <target>Plein écran</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.FullscreenCommand###description" translate="yes">
+          <source>Shift+F11</source>
+          <target>Maj+F11</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OutlinerTabCommand" translate="yes">
+          <source>Outliner</source>
+          <target>Outliner</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OutlinerTabCommand###description" translate="yes">
+          <source>Opens or focuses the Outliner tab · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Ouvre ou active l'onglet Outliner · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.DetailsTabCommand" translate="yes">
+          <source>Details</source>
+          <target>Détails</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.DetailsTabCommand###description" translate="yes">
+          <source>Opens or focuses the Details tab · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Ouvre ou active l'onglet Détails · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.WorldSettingsTabCommand" translate="yes">
+          <source>World Settings</source>
+          <target>World Settings</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.WorldSettingsTabCommand###description" translate="yes">
+          <source>Opens or focuses the World Settings tab · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Ouvre ou active l'onglet World Settings · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlaceActorsTabCommand" translate="yes">
+          <source>Place Actors</source>
+          <target>Placer des acteurs</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlaceActorsTabCommand###description" translate="yes">
+          <source>Opens or focuses the Place Actors tab · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Ouvre ou active l'onglet Placer des acteurs · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OutputLogTabCommand" translate="yes">
+          <source>Output Log Tab</source>
+          <target>Onglet Output Log</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.OutputLogTabCommand###description" translate="yes">
+          <source>Opens or focuses the Output Log Tab tab · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Ouvre ou active l'onglet Onglet Output Log · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.MessageLogTabCommand" translate="yes">
+          <source>Message Log</source>
+          <target>Message Log</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.MessageLogTabCommand###description" translate="yes">
+          <source>Opens or focuses the Message Log tab · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Ouvre ou active l'onglet Message Log · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TraceCommand" translate="yes">
+          <source>Insights Trace</source>
+          <target>Trace Insights</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TraceCommand###description" translate="yes">
+          <source>Starts or stops an Unreal Insights trace to a file · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Démarre ou arrête une trace Unreal Insights dans un fichier · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlayCommand" translate="yes">
+          <source>Play</source>
+          <target>Jouer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlayCommand###description" translate="yes">
+          <source>Alt+P</source>
+          <target>Alt+P</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SimulateCommand" translate="yes">
+          <source>Simulate</source>
+          <target>Simuler</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SimulateCommand###description" translate="yes">
+          <source>Alt+S</source>
+          <target>Alt+S</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StopCommand" translate="yes">
+          <source>Stop</source>
+          <target>Arrêter</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StopCommand###description" translate="yes">
+          <source>Esc · while the game runs</source>
+          <target>Échap · pendant le jeu</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlayPauseCommand" translate="yes">
+          <source>Pause / Resume</source>
+          <target>Pause / Reprise</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlayPauseCommand###description" translate="yes">
+          <source>Pause</source>
+          <target>Pause</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PossessEjectCommand" translate="yes">
+          <source>Possess / Eject</source>
+          <target>Posséder / Éjecter</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PossessEjectCommand###description" translate="yes">
+          <source>F8</source>
+          <target>F8</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlayFromHereCommand" translate="yes">
+          <source>Play From Here</source>
+          <target>Jouer d'ici</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PlayFromHereCommand###description" translate="yes">
+          <source>Alt+Shift+P</source>
+          <target>Alt+Maj+P</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.AdvanceFrameCommand" translate="yes">
+          <source>Advance Frame</source>
+          <target>Image suivante</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.AdvanceFrameCommand###description" translate="yes">
+          <source>Advances a paused game by one frame · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Fait avancer le jeu en pause d'une image · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TimeDilationQuarterCommand" translate="yes">
+          <source>Time Dilation 0.25×</source>
+          <target>Dilatation 0,25×</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TimeDilationQuarterCommand###description" translate="yes">
+          <source>Sets the game's time dilation while playing · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Règle la dilatation du temps du jeu en cours · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TimeDilationNormalCommand" translate="yes">
+          <source>Time Dilation 1×</source>
+          <target>Dilatation 1×</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TimeDilationDoubleCommand" translate="yes">
+          <source>Time Dilation 2×</source>
+          <target>Dilatation 2×</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SlowDownCommand" translate="yes">
+          <source>Slow Down</source>
+          <target>Ralentir</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SlowDownCommand###description" translate="yes">
+          <source>Changes the game's time dilation by one step while playing · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Change d'un cran la dilatation du temps du jeu en cours · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SpeedUpCommand" translate="yes">
+          <source>Speed Up</source>
+          <target>Accélérer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ProjectToolCommand" translate="yes">
+          <source>Project Tool</source>
+          <target>Outil du projet</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ProjectToolCommand###description" translate="yes">
+          <source>Runs a tool of the Unreal project · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Exécute un outil du projet Unreal · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectModeCommand" translate="yes">
+          <source>Select</source>
+          <target>Sélection</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectModeCommand###description" translate="yes">
+          <source>Q</source>
+          <target>Q</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TranslateModeCommand" translate="yes">
+          <source>Translate</source>
+          <target>Déplacer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TranslateModeCommand###description" translate="yes">
+          <source>W</source>
+          <target>W</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotateModeCommand" translate="yes">
+          <source>Rotate</source>
+          <target>Pivoter</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotateModeCommand###description" translate="yes">
+          <source>E</source>
+          <target>E</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ScaleModeCommand" translate="yes">
+          <source>Scale</source>
+          <target>Échelle</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ScaleModeCommand###description" translate="yes">
+          <source>R</source>
+          <target>R</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CycleTransformCommand" translate="yes">
+          <source>Cycle Gizmo</source>
+          <target>Gizmo suivant</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CycleTransformCommand###description" translate="yes">
+          <source>Space</source>
+          <target>Espace</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CoordSystemCommand" translate="yes">
+          <source>Local / World</source>
+          <target>Local / Monde</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CoordSystemCommand###description" translate="yes">
+          <source>Ctrl+`</source>
+          <target>Ctrl+`</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ToggleSnapCommand" translate="yes">
+          <source>Toggle Snap</source>
+          <target>Activer le snap</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ToggleSnapCommand###description" translate="yes">
+          <source>X · snapping of the current transform mode</source>
+          <target>X · snap du mode de transformation actif</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SurfaceSnappingCommand" translate="yes">
+          <source>Surface Snap</source>
+          <target>Snap surface</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SurfaceSnappingCommand###description" translate="yes">
+          <source>Z</source>
+          <target>Z</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSizeUpCommand" translate="yes">
+          <source>Grid Size +</source>
+          <target>Grille +</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSizeUpCommand###description" translate="yes">
+          <source>]</source>
+          <target>]</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSizeDownCommand" translate="yes">
+          <source>Grid Size −</source>
+          <target>Grille −</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSizeDownCommand###description" translate="yes">
+          <source>[</source>
+          <target>[</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationGridUpCommand" translate="yes">
+          <source>Rotation Grid +</source>
+          <target>Grille rotation +</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationGridUpCommand###description" translate="yes">
+          <source>Shift+]</source>
+          <target>Maj+]</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationGridDownCommand" translate="yes">
+          <source>Rotation Grid −</source>
+          <target>Grille rotation −</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationGridDownCommand###description" translate="yes">
+          <source>Shift+[</source>
+          <target>Maj+[</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SnapToFloorCommand" translate="yes">
+          <source>Snap To Floor</source>
+          <target>Poser au sol</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SnapToFloorCommand###description" translate="yes">
+          <source>End</source>
+          <target>Fin</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SnapPivotToFloorCommand" translate="yes">
+          <source>Pivot To Floor</source>
+          <target>Pivot au sol</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SnapPivotToFloorCommand###description" translate="yes">
+          <source>Alt+End</source>
+          <target>Alt+Fin</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SnapOriginToGridCommand" translate="yes">
+          <source>Snap To Grid</source>
+          <target>Aligner sur la grille</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SnapOriginToGridCommand###description" translate="yes">
+          <source>Ctrl+End</source>
+          <target>Ctrl+Fin</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSnapCommand" translate="yes">
+          <source>Grid Snap</source>
+          <target>Snap grille</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSnapCommand###description" translate="yes">
+          <source>Turns position grid snapping on or off · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Active ou désactive le snap de position · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationSnapCommand" translate="yes">
+          <source>Rotation Snap</source>
+          <target>Snap rotation</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationSnapCommand###description" translate="yes">
+          <source>Turns rotation snapping on or off · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Active ou désactive le snap de rotation · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ScaleSnapCommand" translate="yes">
+          <source>Scale Snap</source>
+          <target>Snap échelle</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ScaleSnapCommand###description" translate="yes">
+          <source>Turns scale snapping on or off · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Active ou désactive le snap d'échelle · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.FocusSelectedCommand" translate="yes">
+          <source>Focus</source>
+          <target>Cadrer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.FocusSelectedCommand###description" translate="yes">
+          <source>F</source>
+          <target>F</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GameViewCommand" translate="yes">
+          <source>Game View</source>
+          <target>Vue jeu</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GameViewCommand###description" translate="yes">
+          <source>G</source>
+          <target>G</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ImmersiveCommand" translate="yes">
+          <source>Immersive</source>
+          <target>Immersif</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ImmersiveCommand###description" translate="yes">
+          <source>F11</source>
+          <target>F11</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RealtimeCommand" translate="yes">
+          <source>Realtime</source>
+          <target>Temps réel</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RealtimeCommand###description" translate="yes">
+          <source>Ctrl+R</source>
+          <target>Ctrl+R</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ShowFpsCommand" translate="yes">
+          <source>Show FPS</source>
+          <target>Afficher les FPS</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ShowFpsCommand###description" translate="yes">
+          <source>Ctrl+Shift+H</source>
+          <target>Ctrl+Maj+H</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ScreenshotCommand" translate="yes">
+          <source>Screenshot</source>
+          <target>Capture d'écran</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ScreenshotCommand###description" translate="yes">
+          <source>F9</source>
+          <target>F9</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PilotSelectedCommand" translate="yes">
+          <source>Pilot Actor</source>
+          <target>Piloter l'acteur</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PilotSelectedCommand###description" translate="yes">
+          <source>Ctrl+Shift+P</source>
+          <target>Ctrl+Maj+P</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PerspectiveViewCommand" translate="yes">
+          <source>Perspective</source>
+          <target>Perspective</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.PerspectiveViewCommand###description" translate="yes">
+          <source>Alt+G</source>
+          <target>Alt+G</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TopViewCommand" translate="yes">
+          <source>Top</source>
+          <target>Dessus</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TopViewCommand###description" translate="yes">
+          <source>Alt+J</source>
+          <target>Alt+J</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BottomViewCommand" translate="yes">
+          <source>Bottom</source>
+          <target>Dessous</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BottomViewCommand###description" translate="yes">
+          <source>Alt+Shift+J</source>
+          <target>Alt+Maj+J</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.FrontViewCommand" translate="yes">
+          <source>Front</source>
+          <target>Face</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.FrontViewCommand###description" translate="yes">
+          <source>Alt+H</source>
+          <target>Alt+H</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BackViewCommand" translate="yes">
+          <source>Back</source>
+          <target>Arrière</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BackViewCommand###description" translate="yes">
+          <source>Alt+Shift+H</source>
+          <target>Alt+Maj+H</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LeftViewCommand" translate="yes">
+          <source>Left</source>
+          <target>Gauche</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LeftViewCommand###description" translate="yes">
+          <source>Alt+K</source>
+          <target>Alt+K</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RightViewCommand" translate="yes">
+          <source>Right</source>
+          <target>Droite</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RightViewCommand###description" translate="yes">
+          <source>Alt+Shift+K</source>
+          <target>Alt+Maj+K</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NextViewCommand" translate="yes">
+          <source>Next View</source>
+          <target>Vue suivante</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NextViewCommand###description" translate="yes">
+          <source>Ctrl+Shift+Space</source>
+          <target>Ctrl+Maj+Espace</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LitModeCommand" translate="yes">
+          <source>Lit</source>
+          <target>Éclairé</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LitModeCommand###description" translate="yes">
+          <source>Alt+4</source>
+          <target>Alt+4</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UnlitModeCommand" translate="yes">
+          <source>Unlit</source>
+          <target>Non éclairé</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UnlitModeCommand###description" translate="yes">
+          <source>Alt+3</source>
+          <target>Alt+3</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.WireframeModeCommand" translate="yes">
+          <source>Wireframe</source>
+          <target>Filaire</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.WireframeModeCommand###description" translate="yes">
+          <source>Alt+2</source>
+          <target>Alt+2</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.DetailLightingModeCommand" translate="yes">
+          <source>Detail Lighting</source>
+          <target>Éclairage détaillé</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.DetailLightingModeCommand###description" translate="yes">
+          <source>Alt+5</source>
+          <target>Alt+5</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightingOnlyModeCommand" translate="yes">
+          <source>Lighting Only</source>
+          <target>Éclairage seul</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightingOnlyModeCommand###description" translate="yes">
+          <source>Alt+6</source>
+          <target>Alt+6</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightComplexityModeCommand" translate="yes">
+          <source>Light Complexity</source>
+          <target>Complexité lumière</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightComplexityModeCommand###description" translate="yes">
+          <source>Alt+7</source>
+          <target>Alt+7</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ShaderComplexityModeCommand" translate="yes">
+          <source>Shader Complexity</source>
+          <target>Complexité shader</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ShaderComplexityModeCommand###description" translate="yes">
+          <source>Alt+8</source>
+          <target>Alt+8</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightmapDensityModeCommand" translate="yes">
+          <source>Lightmap Density</source>
+          <target>Densité lightmap</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightmapDensityModeCommand###description" translate="yes">
+          <source>Alt+0</source>
+          <target>Alt+0</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TestVibrationCommand" translate="yes">
+          <source>Test Vibration</source>
+          <target>Tester la vibration</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TestVibrationCommand###description" translate="yes">
+          <source>Vibrates an MX Master 4 mouse</source>
+          <target>Fait vibrer une souris MX Master 4</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.TransformToolAdjustment" translate="yes">
+          <source>Reset Transform Tool</source>
+          <target>Réinitialiser l'outil de transformation</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.TransformToolAdjustment###description" translate="yes">
+          <source>Select → Translate → Rotate → Scale; press for Select</source>
+          <target>Sélection → Déplacer → Pivoter → Échelle ; appui pour Sélection</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.ViewModeAdjustment" translate="yes">
+          <source>Reset View Mode</source>
+          <target>Réinitialiser le mode de vue</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.ViewModeAdjustment###description" translate="yes">
+          <source>Lit → Unlit → Wireframe → Detail Lighting → Lighting Only; press for Lit</source>
+          <target>Éclairé → Non éclairé → Filaire → Éclairage détaillé → Éclairage seul ; appui pour Éclairé</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.ViewAngleAdjustment" translate="yes">
+          <source>Reset Viewport View</source>
+          <target>Réinitialiser la vue du viewport</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.ViewAngleAdjustment###description" translate="yes">
+          <source>Perspective → Top → Front → Left → Bottom → Back → Right; press for Perspective</source>
+          <target>Perspective → Dessus → Face → Gauche → Dessous → Arrière → Droite ; appui pour Perspective</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.TimeDilationAdjustment" translate="yes">
+          <source>Reset Time Dilation</source>
+          <target>Réinitialiser la dilatation du temps</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.TimeDilationAdjustment###description" translate="yes">
+          <source>Slows down or speeds up the game while playing; press for 1× · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Ralentit ou accélère le jeu en cours ; appui pour 1× · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.CameraSpeedAdjustment" translate="yes">
+          <source>Reset Camera Speed</source>
+          <target>Réinitialiser la vitesse caméra</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.CameraSpeedAdjustment###description" translate="yes">
+          <source>Viewport camera speed, 5 % of the speed slider per tick; press for 1 · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Vitesse de la caméra du viewport, 5 % du curseur par cran ; appui pour 1 · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RunConsoleCommand" translate="yes">
+          <source>Console Command</source>
+          <target>Commande console</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RunConsoleCommand###description" translate="yes">
+          <source>Runs a console command, e.g. stat fps · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Exécute une commande console, par ex. stat fps · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___#DynamicFolder" translate="yes">
+          <source>Dynamic Folder</source>
+          <target>Dossier dynamique</target>
+        </trans-unit>
+      </group>
+      <group id="@adjustments">
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UndoRedoAdjustment" translate="yes">
+          <source>Undo / Redo</source>
+          <target>Annuler / Rétablir</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UndoRedoAdjustment###description" translate="yes">
+          <source>Turn left to undo, right to redo</source>
+          <target>À gauche pour annuler, à droite pour rétablir</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSizeAdjustment" translate="yes">
+          <source>Grid Size</source>
+          <target>Taille de grille</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.GridSizeAdjustment###description" translate="yes">
+          <source>Position grid size ([ / ])</source>
+          <target>Taille de la grille de position ([ / ])</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationGridAdjustment" translate="yes">
+          <source>Rotation Grid</source>
+          <target>Grille de rotation</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotationGridAdjustment###description" translate="yes">
+          <source>Rotation grid size (Shift+[ / Shift+])</source>
+          <target>Taille de la grille de rotation (Maj+[ / Maj+])</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NavigateListAdjustment" translate="yes">
+          <source>Navigate List</source>
+          <target>Parcourir la liste</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NavigateListAdjustment###description" translate="yes">
+          <source>Up / Down in the Outliner or Content Browser</source>
+          <target>Haut / bas dans l'Outliner ou le Content Browser</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TransformToolAdjustment" translate="yes">
+          <source>Transform Tool</source>
+          <target>Outil de transformation</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ViewModeAdjustment" translate="yes">
+          <source>View Mode</source>
+          <target>Mode de vue</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ViewAngleAdjustment" translate="yes">
+          <source>Viewport View</source>
+          <target>Vue du viewport</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.TimeDilationAdjustment" translate="yes">
+          <source>Time Dilation</source>
+          <target>Dilatation du temps</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CameraSpeedAdjustment" translate="yes">
+          <source>Camera Speed</source>
+          <target>Vitesse caméra</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NudgeAdjustment" translate="yes">
+          <source>Nudge</source>
+          <target>Décaler</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NudgeAdjustment###description" translate="yes">
+          <source>Moves the selected actors along a world axis by the grid size · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Déplace les acteurs sélectionnés sur un axe monde, d'un pas de grille · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.RotateAdjustment###description" translate="yes">
+          <source>Rotates the selected actors around a world axis by the rotation grid size · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Fait pivoter les acteurs sélectionnés autour d'un axe monde, d'un pas de grille de rotation · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+      </group>
+      <trans-unit id="$UnrealEditorControls___#DynamicFolder___DynamicFolder#Loupedeck.UnrealEditorControlsPlugin.LevelsFolder" translate="yes">
+        <source>Levels</source>
+        <target>Niveaux</target>
+      </trans-unit>
+      <trans-unit id="$UnrealEditorControls___#DynamicFolder___DynamicFolder#Loupedeck.UnrealEditorControlsPlugin.LevelsFolder###description" translate="yes">
+        <source>Maps of the open project; the open one is highlighted · needs the Editor Controls bridge plugin in Unreal</source>
+        <target>Niveaux du projet ouvert ; celui qui est ouvert est en surbrillance · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+      </trans-unit>
+      <trans-unit id="$UnrealEditorControls___#DynamicFolder___DynamicFolder#Loupedeck.UnrealEditorControlsPlugin.ProjectToolsFolder" translate="yes">
+        <source>Project Tools</source>
+        <target>Outils du projet</target>
+      </trans-unit>
+      <trans-unit id="$UnrealEditorControls___#DynamicFolder___DynamicFolder#Loupedeck.UnrealEditorControlsPlugin.ProjectToolsFolder###description" translate="yes">
+        <source>Tools of the open project (functions marked EditorControlsAction, Editor Utility Blueprints and Widgets) · needs the Editor Controls bridge plugin in Unreal</source>
+        <target>Outils du projet ouvert (fonctions marquées EditorControlsAction, Editor Utility Blueprints et Widgets) · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+      </trans-unit>
+      <trans-unit id="$UnrealEditorControls___#DynamicFolder___DynamicFolder#Loupedeck.UnrealEditorControlsPlugin.RecentAssetsFolder" translate="yes">
+        <source>Recent Assets</source>
+        <target>Assets récents</target>
+      </trans-unit>
+      <trans-unit id="$UnrealEditorControls___#DynamicFolder___DynamicFolder#Loupedeck.UnrealEditorControlsPlugin.RecentAssetsFolder###description" translate="yes">
+        <source>Assets you recently opened in the project; a press opens one again · needs the Editor Controls bridge plugin in Unreal</source>
+        <target>Assets ouverts récemment dans le projet ; un appui le rouvre · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+      </trans-unit>
+      <group id="@groups">
+        <trans-unit id="$UnrealEditorControls___GroupName___766D7A25E34810190006" translate="yes">
+          <source>Actors</source>
+          <target>Acteurs</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___B1440B929B469E2D0009" translate="yes">
+          <source>Selection</source>
+          <target>Sélection</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___3388C02BECD3E4450010" translate="yes">
+          <source>Camera Bookmarks</source>
+          <target>Signets caméra</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___BAE9F78381496AE9000E" translate="yes">
+          <source>Build &amp; Status</source>
+          <target>Build et état</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___CEC352EB7B44A710000C" translate="yes">
+          <source>Edit &amp; Files</source>
+          <target>Édition et fichiers</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___45C25E9E2FA8C6F60007" translate="yes">
+          <source>Windows</source>
+          <target>Fenêtres</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___CE30CB5E4221496F0010" translate="yes">
+          <source>Transform &amp; Snap</source>
+          <target>Transformation et snap</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___00B6D3B90B099B310008" translate="yes">
+          <source>Viewport</source>
+          <target>Viewport</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___5AA367C514A1ECF2000A" translate="yes">
+          <source>View Modes</source>
+          <target>Modes de vue</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___0B3D049789A0A1C60005" translate="yes">
+          <source>Dials</source>
+          <target>Molettes</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___B222E03C377E4B05000F" translate="yes">
+          <source>Dynamic Folders</source>
+          <target>Dossiers dynamiques</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___395642D635C79F240007" translate="yes">
+          <source>Folders</source>
+          <target>Dossiers</target>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>
