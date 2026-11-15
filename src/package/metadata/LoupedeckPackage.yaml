@@ -12,14 +12,14 @@ description: >
   selection, camera bookmarks, files and editor windows. Follows the shortcuts you set in Unreal.
   Ready-made profiles for MX Keypad, MX Creative Dialpad and the Actions Ring. With the optional
   Editor Controls Bridge plugin in your project, keys show live editor state and work while Unreal is
-  in the background, a Levels folder lists your maps, and MX Master 4 vibrates on play, Live Coding,
-  shader and error events.
+  in the background, folders list your levels, your project's tools and recent assets, dials nudge
+  and rotate actors, and MX Master 4 vibrates on play, Live Coding, shader and error events.
 
 pluginFileName: UnrealEditorControlsPlugin.dll
 
 version: 0.3.0
 
-author: Mike
+author: Michael ATTIAS
 
 pluginFolderWin: bin
 pluginFolderMac: bin
@@ -46,3 +46,6 @@ applicationPatterns:
 minimumLoupedeckVersion: 6.4
 
 license: MIT
+licenseUrl: https://github.com/MagicMike06/editor-control-for-ue/blob/main/LICENSE
+supportPageUrl: https://github.com/MagicMike06/editor-control-for-ue/issues
+homePageUrl: https://github.com/MagicMike06/editor-control-for-ue

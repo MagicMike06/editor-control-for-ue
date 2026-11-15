@@ -2,6 +2,7 @@
 #   ./build.ps1                 Logi plugin, Debug: points Logi Plugin Service at bin/Debug and reloads the plugin
 #   ./build.ps1 -Pack           Logi plugin, Release + dist/UnrealEditorControls_<version>.lplug4 (verified)
 #   ./build.ps1 -Unreal         Unreal bridge plugin, packaged with RunUAT BuildPlugin into dist/EditorControlsBridge
+#                               and dist/EditorControlsBridge_<version>.zip
 #                               (-Engine "C:\Program Files\Epic Games\UE_5.8" by default)
 param([switch]$Pack, [switch]$Unreal, [string]$Engine = "C:\Program Files\Epic Games\UE_5.8")
 $ErrorActionPreference = 'Stop'
@@ -18,7 +19,17 @@ if ($Unreal) {
     if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }
     New-Item -ItemType Directory -Force $dist | Out-Null
     Copy-Item -Recurse "$out\Binaries", "$out\Source", "$out\EditorControlsBridge.uplugin" $dist
-    Write-Host "Unreal plugin: $dist (copy it to <Project>\Plugins\)"
+    $version = (Get-Content -Raw "$dist\EditorControlsBridge.uplugin" | ConvertFrom-Json).VersionName
+    $zip = Join-Path $PSScriptRoot "dist\EditorControlsBridge_$version.zip"
+    if (Test-Path $zip) { Remove-Item -Force $zip }
+    # One EditorControlsBridge folder, to unzip into Plugins; without the debug symbols (60+ MB).
+    $stage = Join-Path $PSScriptRoot "build\zip"
+    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+    New-Item -ItemType Directory -Force $stage | Out-Null
+    Copy-Item -Recurse $dist $stage
+    Get-ChildItem -Recurse "$stage\EditorControlsBridge" -Filter *.pdb | Remove-Item -Force
+    Compress-Archive -Path "$stage\EditorControlsBridge" -DestinationPath $zip
+    Write-Host "Unreal plugin: $dist (copy it to <Project>\Plugins\EditorControlsBridge), release archive: $zip"
     exit 0
 }
 
