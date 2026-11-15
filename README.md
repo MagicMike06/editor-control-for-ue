@@ -96,6 +96,10 @@ development workload.
 ./build.ps1 -Unreal   # Bridge plugin: RunUAT BuildPlugin -> dist/EditorControlsBridge
 ```
 
+`EditorControlsForUnreal.sln` opens the Logi plugin and the tests in Visual Studio or Rider. A Debug build there also
+links and reloads the plugin; run `./build.ps1` first after changing icons, profiles or translations, which the solution
+does not regenerate.
+
 ### Tests
 
 ```powershell
