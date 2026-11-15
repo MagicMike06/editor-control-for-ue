@@ -7,14 +7,12 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <RootNamespace>Loupedeck.UnrealEditorControlsPlugin</RootNamespace>
-    <PluginApiDir Condition="$(OS) == 'Windows_NT'">C:\Program Files\Logi\LogiPluginService\</PluginApiDir>
-    <PluginApiDir Condition="$(OS) != 'Windows_NT'">/Applications/Utilities/LogiPluginService.app/Contents/MonoBundle/</PluginApiDir>
+    <!-- LogiPluginApi brings Logi's StyleCop rules; they apply to the plugin (src/.editorconfig), not to this test runner. -->
+    <RunAnalyzers>false</RunAnalyzers>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="PluginApi">
-      <HintPath>$(PluginApiDir)PluginApi.dll</HintPath>
-    </Reference>
+    <PackageReference Include="LogiPluginApi" Version="6.*" />
     <Compile Include="..\..\src\Unreal\UnrealChord.cs" Link="Source\UnrealChord.cs" />
     <Compile Include="..\..\src\Unreal\UnrealKeyNames.cs" Link="Source\UnrealKeyNames.cs" />
     <Compile Include="..\..\src\Unreal\UnrealKeyBindings.cs" Link="Source\UnrealKeyBindings.cs" />

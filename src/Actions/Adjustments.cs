@@ -123,7 +123,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             }
 
             this._index = this.IndexIn(UnrealBridge.State) ?? this._index;
-            this._index = ((this._index + Math.Sign(diff)) % this._entries.Length + this._entries.Length) % this._entries.Length;
+            this._index = (((this._index + Math.Sign(diff)) % this._entries.Length) + this._entries.Length) % this._entries.Length;
             this.Select();
         }
 

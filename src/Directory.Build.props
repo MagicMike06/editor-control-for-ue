@@ -1,6 +1,8 @@
 <Project>
-  <PropertyGroup>
-    <!-- Must be set before Microsoft.Common.props is imported. -->
-    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\obj\</BaseIntermediateOutputPath>
-  </PropertyGroup>
+    <PropertyGroup>
+        <LangVersion>latest</LangVersion>
+        <!-- Must be set before Microsoft.Common.props is imported; independent of $(SolutionDir) so that
+             building the project on its own (build.ps1) uses the same folder as the solution. -->
+        <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\obj\</BaseIntermediateOutputPath>
+    </PropertyGroup>
 </Project>

@@ -22,6 +22,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         public UnrealEditorControlsPlugin()
         {
             PluginLog.Init(this.Log);
+            PluginResources.Init(this.Assembly);
         }
 
         public override void Load()
@@ -31,11 +32,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             UnrealBridge.Changed += this._haptics.OnBridgeChanged;
             UnrealBridge.Changed += this.UpdateStatus;
             UnrealBridge.Start(() => this.ClientApplication.IsActive());
-            this._statusTimer = new Timer(_ =>
-            {
-                UnrealBridge.StopIfSuperseded();
-                this.UpdateStatus();
-            }, null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
+            this._statusTimer = new Timer(this.OnStatusTimer, null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
         }
 
         public override void Unload()
@@ -44,6 +41,12 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             UnrealBridge.Changed -= this.UpdateStatus;
             UnrealBridge.Changed -= this._haptics.OnBridgeChanged;
             UnrealBridge.Stop();
+        }
+
+        private void OnStatusTimer(Object state)
+        {
+            UnrealBridge.StopIfSuperseded();
+            this.UpdateStatus();
         }
 
         // Shown in Options+ next to the plugin: the connected project, or a hint about the bridge plugin.
@@ -60,7 +63,8 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             this._withoutBridgeSinceUtc ??= DateTime.UtcNow;
             if (DateTime.UtcNow - this._withoutBridgeSinceUtc > BridgeHintDelay)
             {
-                this.SetStatus(Loupedeck.PluginStatus.Warning,
+                this.SetStatus(
+                    Loupedeck.PluginStatus.Warning,
                     "Keys work as Unreal shortcuts. Add the Editor Controls bridge plugin to your project for live keys and background control.");
             }
         }

@@ -113,7 +113,8 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         protected override void Run() => UnrealBridge.TryAction("timeDilationStep", this._direction);
 
         protected override KeyLook? GetLook(EditorState state) => state?.IsPlaying == true
-            ? new KeyLook(Math.Abs(state.TimeDilation - 1) < 0.001f ? KeyRenderer.Normal : KeyRenderer.Active,
+            ? new KeyLook(
+                Math.Abs(state.TimeDilation - 1) < 0.001f ? KeyRenderer.Normal : KeyRenderer.Active,
                 Label: EditorState.FormatTimeDilation(state.TimeDilation))
             : null;
     }

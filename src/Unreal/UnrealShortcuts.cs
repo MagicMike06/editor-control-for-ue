@@ -10,26 +10,59 @@ namespace Loupedeck.UnrealEditorControlsPlugin
     {
         private static UnrealKey K(VirtualKeyCode key, System.String name) => UnrealKey.Vk(key, name);
 
-        private static readonly UnrealKey A = K(VirtualKeyCode.KeyA, "A"), B = K(VirtualKeyCode.KeyB, "B"), C = K(VirtualKeyCode.KeyC, "C"),
-            D = K(VirtualKeyCode.KeyD, "D"), E = K(VirtualKeyCode.KeyE, "E"), F = K(VirtualKeyCode.KeyF, "F"), G = K(VirtualKeyCode.KeyG, "G"),
-            H = K(VirtualKeyCode.KeyH, "H"), J = K(VirtualKeyCode.KeyJ, "J"), Kk = K(VirtualKeyCode.KeyK, "K"), N = K(VirtualKeyCode.KeyN, "N"),
-            O = K(VirtualKeyCode.KeyO, "O"), P = K(VirtualKeyCode.KeyP, "P"), Q = K(VirtualKeyCode.KeyQ, "Q"), R = K(VirtualKeyCode.KeyR, "R"),
-            S = K(VirtualKeyCode.KeyS, "S"), V = K(VirtualKeyCode.KeyV, "V"), W = K(VirtualKeyCode.KeyW, "W"), X = K(VirtualKeyCode.KeyX, "X"),
-            Y = K(VirtualKeyCode.KeyY, "Y"), Z = K(VirtualKeyCode.KeyZ, "Z");
+        private static readonly UnrealKey A = K(VirtualKeyCode.KeyA, "A");
+        private static readonly UnrealKey B = K(VirtualKeyCode.KeyB, "B");
+        private static readonly UnrealKey C = K(VirtualKeyCode.KeyC, "C");
+        private static readonly UnrealKey D = K(VirtualKeyCode.KeyD, "D");
+        private static readonly UnrealKey E = K(VirtualKeyCode.KeyE, "E");
+        private static readonly UnrealKey F = K(VirtualKeyCode.KeyF, "F");
+        private static readonly UnrealKey G = K(VirtualKeyCode.KeyG, "G");
+        private static readonly UnrealKey H = K(VirtualKeyCode.KeyH, "H");
+        private static readonly UnrealKey J = K(VirtualKeyCode.KeyJ, "J");
+        private static readonly UnrealKey Kk = K(VirtualKeyCode.KeyK, "K");
+        private static readonly UnrealKey N = K(VirtualKeyCode.KeyN, "N");
+        private static readonly UnrealKey O = K(VirtualKeyCode.KeyO, "O");
+        private static readonly UnrealKey P = K(VirtualKeyCode.KeyP, "P");
+        private static readonly UnrealKey Q = K(VirtualKeyCode.KeyQ, "Q");
+        private static readonly UnrealKey R = K(VirtualKeyCode.KeyR, "R");
+        private static readonly UnrealKey S = K(VirtualKeyCode.KeyS, "S");
+        private static readonly UnrealKey V = K(VirtualKeyCode.KeyV, "V");
+        private static readonly UnrealKey W = K(VirtualKeyCode.KeyW, "W");
+        private static readonly UnrealKey X = K(VirtualKeyCode.KeyX, "X");
+        private static readonly UnrealKey Y = K(VirtualKeyCode.KeyY, "Y");
+        private static readonly UnrealKey Z = K(VirtualKeyCode.KeyZ, "Z");
 
-        private static readonly UnrealKey Escape = K(VirtualKeyCode.Escape, "Esc"), Pause = K(VirtualKeyCode.Pause, "Pause"),
-            Space = K(VirtualKeyCode.Space, "Space"), End = K(VirtualKeyCode.End, "End"), Delete = K(VirtualKeyCode.Delete, "Delete"),
-            Tab = K(VirtualKeyCode.Tab, "Tab"), Up = K(VirtualKeyCode.ArrowUp, "Up"), Down = K(VirtualKeyCode.ArrowDown, "Down");
+        private static readonly UnrealKey Escape = K(VirtualKeyCode.Escape, "Esc");
+        private static readonly UnrealKey Pause = K(VirtualKeyCode.Pause, "Pause");
+        private static readonly UnrealKey Space = K(VirtualKeyCode.Space, "Space");
+        private static readonly UnrealKey End = K(VirtualKeyCode.End, "End");
+        private static readonly UnrealKey DeleteKey = K(VirtualKeyCode.Delete, "Delete");
+        private static readonly UnrealKey Tab = K(VirtualKeyCode.Tab, "Tab");
+        private static readonly UnrealKey Up = K(VirtualKeyCode.ArrowUp, "Up");
+        private static readonly UnrealKey Down = K(VirtualKeyCode.ArrowDown, "Down");
 
-        private static readonly UnrealKey F2 = K(VirtualKeyCode.F2, "F2"), F4 = K(VirtualKeyCode.F4, "F4"), F7 = K(VirtualKeyCode.F7, "F7"),
-            F8 = K(VirtualKeyCode.F8, "F8"), F9 = K(VirtualKeyCode.F9, "F9"), F11 = K(VirtualKeyCode.F11, "F11");
+        private static readonly UnrealKey F2 = K(VirtualKeyCode.F2, "F2");
+        private static readonly UnrealKey F4 = K(VirtualKeyCode.F4, "F4");
+        private static readonly UnrealKey F7 = K(VirtualKeyCode.F7, "F7");
+        private static readonly UnrealKey F8 = K(VirtualKeyCode.F8, "F8");
+        private static readonly UnrealKey F9 = K(VirtualKeyCode.F9, "F9");
+        private static readonly UnrealKey F11 = K(VirtualKeyCode.F11, "F11");
 
-        private static readonly UnrealKey Two = K(VirtualKeyCode.Key2, "2"), Three = K(VirtualKeyCode.Key3, "3"), Four = K(VirtualKeyCode.Key4, "4"),
-            Five = K(VirtualKeyCode.Key5, "5"), Six = K(VirtualKeyCode.Key6, "6"), Seven = K(VirtualKeyCode.Key7, "7"),
-            Eight = K(VirtualKeyCode.Key8, "8"), Zero = K(VirtualKeyCode.Key0, "0");
+        private static readonly UnrealKey Two = K(VirtualKeyCode.Key2, "2");
+        private static readonly UnrealKey Three = K(VirtualKeyCode.Key3, "3");
+        private static readonly UnrealKey Four = K(VirtualKeyCode.Key4, "4");
+        private static readonly UnrealKey Five = K(VirtualKeyCode.Key5, "5");
+        private static readonly UnrealKey Six = K(VirtualKeyCode.Key6, "6");
+        private static readonly UnrealKey Seven = K(VirtualKeyCode.Key7, "7");
+        private static readonly UnrealKey Eight = K(VirtualKeyCode.Key8, "8");
+        private static readonly UnrealKey Zero = K(VirtualKeyCode.Key0, "0");
 
-        private static readonly UnrealKey LeftBracket = UnrealKey.Char('['), RightBracket = UnrealKey.Char(']'), Tilde = UnrealKey.Char('`'),
-            Semicolon = UnrealKey.Char(';'), Comma = UnrealKey.Char(','), Period = UnrealKey.Char('.');
+        private static readonly UnrealKey LeftBracket = UnrealKey.Char('[');
+        private static readonly UnrealKey RightBracket = UnrealKey.Char(']');
+        private static readonly UnrealKey Tilde = UnrealKey.Char('`');
+        private static readonly UnrealKey Semicolon = UnrealKey.Char(';');
+        private static readonly UnrealKey Comma = UnrealKey.Char(',');
+        private static readonly UnrealKey Period = UnrealKey.Char('.');
 
         private static UnrealShortcut New(System.String id, UnrealKey key, UnrealModifiers modifiers = None, System.String note = null) =>
             new(id, new UnrealChord(key, modifiers), note);
@@ -40,6 +73,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         public static readonly UnrealShortcut Stop = New("PlayWorld.StopPlaySession", Escape, note: "while the game runs");
         public static readonly UnrealShortcut PlayPause = New("PlayWorld.TogglePlayPauseOfPlaySession", Pause);
         public static readonly UnrealShortcut PossessEject = New("PlayWorld.PossessEjectPlayer", F8);
+
         // No default shortcut: bridge only.
         public const System.String AdvanceFrameId = "PlayWorld.SingleFrameAdvance";
 
@@ -98,7 +132,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
 
         // Actors
         public static readonly UnrealShortcut Duplicate = New("GenericCommands.Duplicate", D, Control);
-        public static readonly UnrealShortcut Delete_ = New("GenericCommands.Delete", Delete);
+        public static readonly UnrealShortcut Delete = New("GenericCommands.Delete", DeleteKey);
         public static readonly UnrealShortcut Rename = New("GenericCommands.Rename", F2);
         public static readonly UnrealShortcut Group = New("LevelEditor.RegroupActors", G, Control);
         public static readonly UnrealShortcut Ungroup = New("LevelEditor.UngroupActors", G, Shift);

@@ -104,6 +104,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             {
                 var thread = GetWindowThreadProcessId(GetForegroundWindow(), out _);
                 var result = VkKeyScanExW(character, GetKeyboardLayout(thread));
+
                 // Low byte: virtual key; high byte: shift state needed to type the character (0 = none).
                 if (result != -1 && (result & 0xFF00) == 0)
                 {

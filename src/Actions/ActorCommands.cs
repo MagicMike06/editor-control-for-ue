@@ -7,7 +7,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
 
     public sealed class DeleteCommand : UnrealShortcutCommand
     {
-        public DeleteCommand() : base("Delete", Groups.Actors, UnrealShortcuts.Delete_) { }
+        public DeleteCommand() : base("Delete", Groups.Actors, UnrealShortcuts.Delete) { }
     }
 
     public sealed class RenameCommand : UnrealShortcutCommand

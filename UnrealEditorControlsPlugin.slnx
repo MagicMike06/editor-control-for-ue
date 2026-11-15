@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".vscode/launch.json" />
+    <File Path=".vscode/tasks.json" />
+    <File Path="build.ps1" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BridgeProbe/BridgeProbe.csproj" />
+    <Project Path="tests/KeyBindingsTests/KeyBindingsTests.csproj" />
+  </Folder>
+  <Project Path="src/UnrealEditorControlsPlugin.csproj" />
+</Solution>

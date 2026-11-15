@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build (Debug)",
+      "detail": "Icons, profiles, translations and a Debug build linked into Logi Plugin Service",
+      "type": "shell",
+      "command": "./build.ps1",
+      "options": { "shell": { "executable": "pwsh", "args": ["-NoProfile", "-Command"] } },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Build (Release)",
+      "type": "shell",
+      "command": "dotnet build src -c Release",
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Package Plugin",
+      "detail": "Release build + dist/UnrealEditorControls_<version>.lplug4, verified",
+      "type": "shell",
+      "command": "./build.ps1 -Pack",
+      "options": { "shell": { "executable": "pwsh", "args": ["-NoProfile", "-Command"] } },
+      "group": "none",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Install Plugin",
+      "type": "shell",
+      "command": "logiplugintool install (Get-ChildItem dist/UnrealEditorControls_*.lplug4 | Sort-Object LastWriteTime | Select-Object -Last 1).FullName",
+      "options": { "shell": { "executable": "pwsh", "args": ["-NoProfile", "-Command"] } },
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "Uninstall Plugin",
+      "type": "shell",
+      "command": "logiplugintool uninstall UnrealEditorControls",
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Unreal Bridge",
+      "detail": "RunUAT BuildPlugin -> dist/EditorControlsBridge",
+      "type": "shell",
+      "command": "./build.ps1 -Unreal",
+      "options": { "shell": { "executable": "pwsh", "args": ["-NoProfile", "-Command"] } },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Key Bindings Tests",
+      "type": "shell",
+      "command": "dotnet run --project tests/KeyBindingsTests",
+      "group": "test",
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

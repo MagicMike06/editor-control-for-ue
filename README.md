@@ -96,9 +96,15 @@ development workload.
 ./build.ps1 -Unreal   # Bridge plugin: RunUAT BuildPlugin -> dist/EditorControlsBridge
 ```
 
-`EditorControlsForUnreal.sln` opens the Logi plugin and the tests in Visual Studio or Rider. A Debug build there also
-links and reloads the plugin; run `./build.ps1` first after changing icons, profiles or translations, which the solution
-does not regenerate.
+The repository follows the layout of Logi's plugin template (`logiplugintool generate`):
+
+- `UnrealEditorControlsPlugin.slnx` opens the Logi plugin and the tests in Visual Studio 2022 17.13+ or Rider. A Debug
+  build links and reloads the plugin; **F5** starts Logi Plugin Service from `src/UnrealEditorControlsPlugin.csproj.user`
+  (create it from the template's if missing: it is ignored by git).
+- `.vscode/` has the same build, package, install and uninstall tasks for VS Code, and *Attach to Logi Plugin Service*.
+- `PluginApi` comes from the `LogiPluginApi` NuGet package, with Logi's analyzer rules in `src/.editorconfig`.
+
+Run `./build.ps1` after changing icons, profiles or translations: the solution builds the code only.
 
 ### Tests
 
@@ -116,10 +122,13 @@ somewhere, put a copy of `dist/EditorControlsBridge` in its `Plugins` folder, bu
 
 | Path | What |
 |---|---|
+| `UnrealEditorControlsPlugin.slnx`, `.vscode/` | Solution and VS Code tasks, as in Logi's template |
+| `src/` | The Logi plugin project: `UnrealEditorControlsPlugin.cs` (plugin), `UnrealEditorControlsApplication.cs` (Unreal Editor process), `.editorconfig` |
 | `src/Unreal/` | Shortcut catalog (`UnrealShortcuts.cs`), chords and keyboard layouts, `EditorKeyBindings.ini` reader |
 | `src/Bridge/` | Loopback server for the bridge (`UnrealBridge.cs`), sessions, editor state |
 | `src/Actions/` | Action classes per group; `LiveCommand` / `BridgeCommand` bases in `UnrealShortcutCommand.cs`; dials in `Adjustments.cs` |
 | `src/Folders/`, `src/Haptics/`, `src/Keys/` | Levels folder, MX Master 4 events, key renderer |
+| `src/Helpers/` | `PluginLog`, `PluginResources` (template helpers), foreground window |
 | `src/package/` | Package files: `metadata/LoupedeckPackage.yaml`, haptic mapping, generated icons and profiles |
 | `unreal/EditorControlsBridge/` | The Unreal bridge plugin (C++, editor module) |
 | `icons/`, `profiles/`, `tools/` | Icon map + vendored Tabler icons (MIT), default profile layouts, generators |
