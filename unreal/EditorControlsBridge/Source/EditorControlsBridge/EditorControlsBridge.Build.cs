@@ -29,6 +29,12 @@ public class EditorControlsBridge : ModuleRules
 			"UMG",
 			"UMGEditor",
 			"TraceLog",
+			"DeveloperSettings",
+			"Sequencer",
+			"MovieScene",
+			"CinematicCamera",
+			"InteractiveToolsFramework",
+			"LandscapeEditor",
 		});
 
 		if (Target.Platform == UnrealTargetPlatform.Win64)

@@ -2,8 +2,8 @@
 <xliff version="1.2">
   <file original="$UnrealEditorControls___@general" source-language="en-US" target-language="fr-FR" datatype="plaintext">
     <header>
-      <generator>LogiPluginService 6.4.2.3414</generator>
-      <timestamp>2026-11-15T04-19-59-130</timestamp>
+      <generator>LogiPluginService 6.4.3.3655</generator>
+      <timestamp>2026-12-08T20-36-50-304</timestamp>
       <computer>25b2730026c31f24b98fbc60f4e0debc7462eb3367258471c0f544ba16f3d720</computer>
     </header>
     <body>
@@ -212,6 +212,46 @@
         <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ErrorsCommand###description" translate="yes">
           <source>Counts errors in the Output Log; press to open it and reset the count · needs the Editor Controls bridge plugin in Unreal</source>
           <target>Compte les erreurs de l'Output Log ; appui pour l'ouvrir et remettre à zéro · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ToggleBreakpointCommand" translate="yes">
+          <source>Toggle Breakpoint</source>
+          <target>Point d'arrêt</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ToggleBreakpointCommand###description" translate="yes">
+          <source>F9 · in a Blueprint graph</source>
+          <target>F9 · dans un graphe Blueprint</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ContinueExecutionCommand" translate="yes">
+          <source>Continue</source>
+          <target>Continuer</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ContinueExecutionCommand###description" translate="yes">
+          <source>Alt+Shift+F10 · at a breakpoint</source>
+          <target>Alt+Maj+F10 · à un point d'arrêt</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StepIntoCommand" translate="yes">
+          <source>Step Into</source>
+          <target>Pas à pas détaillé</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StepIntoCommand###description" translate="yes">
+          <source>F11 · at a breakpoint</source>
+          <target>F11 · à un point d'arrêt</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StepOverCommand" translate="yes">
+          <source>Step Over</source>
+          <target>Pas à pas principal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StepOverCommand###description" translate="yes">
+          <source>F10 · at a breakpoint</source>
+          <target>F10 · à un point d'arrêt</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StepOutCommand" translate="yes">
+          <source>Step Out</source>
+          <target>Pas à pas sortant</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.StepOutCommand###description" translate="yes">
+          <source>Alt+Shift+F11 · at a breakpoint</source>
+          <target>Alt+Maj+F11 · à un point d'arrêt</target>
         </trans-unit>
         <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.UndoCommand" translate="yes">
           <source>Undo</source>
@@ -504,6 +544,70 @@
         <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.ProjectToolCommand###description" translate="yes">
           <source>Runs a tool of the Unreal project · needs the Editor Controls bridge plugin in Unreal</source>
           <target>Exécute un outil du projet Unreal · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerPlayCommand" translate="yes">
+          <source>Play Sequence</source>
+          <target>Lire la séquence</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerPlayCommand###description" translate="yes">
+          <source>Plays or pauses the open Sequencer · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Lit ou met en pause le Sequencer ouvert · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerStepForwardCommand" translate="yes">
+          <source>Next Frame</source>
+          <target>Image suivante</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerStepForwardCommand###description" translate="yes">
+          <source>Steps the Sequencer one frame forward · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Avance le Sequencer d'une image · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerStepBackwardCommand" translate="yes">
+          <source>Previous Frame</source>
+          <target>Image précédente</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerStepBackwardCommand###description" translate="yes">
+          <source>Steps the Sequencer one frame back · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Recule le Sequencer d'une image · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerNextKeyCommand" translate="yes">
+          <source>Next Key</source>
+          <target>Clé suivante</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerNextKeyCommand###description" translate="yes">
+          <source>Jumps to the next key in the Sequencer · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Va à la clé suivante du Sequencer · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerPreviousKeyCommand" translate="yes">
+          <source>Previous Key</source>
+          <target>Clé précédente</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerPreviousKeyCommand###description" translate="yes">
+          <source>Jumps to the previous key in the Sequencer · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Va à la clé précédente du Sequencer · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerSetKeyCommand" translate="yes">
+          <source>Set Key</source>
+          <target>Poser une clé</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerSetKeyCommand###description" translate="yes">
+          <source>Sets a key on the selected Sequencer tracks · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Pose une clé sur les pistes sélectionnées du Sequencer · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerStartCommand" translate="yes">
+          <source>Jump To Start</source>
+          <target>Aller au début</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerStartCommand###description" translate="yes">
+          <source>Jumps to the start of the playback range · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Va au début de la plage de lecture · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerEndCommand" translate="yes">
+          <source>Jump To End</source>
+          <target>Aller à la fin</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerEndCommand###description" translate="yes">
+          <source>Jumps to the end of the playback range · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Va à la fin de la plage de lecture · nécessite le plugin Editor Controls Bridge dans Unreal</target>
         </trans-unit>
         <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SelectModeCommand" translate="yes">
           <source>Select</source>
@@ -889,6 +993,14 @@
           <source>Runs a console command, e.g. stat fps · needs the Editor Controls bridge plugin in Unreal</source>
           <target>Exécute une commande console, par ex. stat fps · nécessite le plugin Editor Controls Bridge dans Unreal</target>
         </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.SequencerScrubAdjustment" translate="yes">
+          <source>Reset Timeline</source>
+          <target>Réinitialiser Timeline</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___ResetLoupedeck.UnrealEditorControlsPlugin.SequencerScrubAdjustment###description" translate="yes">
+          <source>Scrubs the open Sequencer one frame per tick; press to play or pause · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Déplace le Sequencer ouvert d'une image par cran ; appuyer pour lire ou mettre en pause · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
         <trans-unit id="$UnrealEditorControls___#DynamicFolder" translate="yes">
           <source>Dynamic Folder</source>
           <target>Dossier dynamique</target>
@@ -947,6 +1059,50 @@
           <source>Camera Speed</source>
           <target>Vitesse caméra</target>
         </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrushSizeAdjustment" translate="yes">
+          <source>Brush Size</source>
+          <target>Taille du pinceau</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrushSizeAdjustment###description" translate="yes">
+          <source>Brush size of Landscape, Foliage, Mesh Paint and Modeling sculpt tools · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Taille du pinceau de Landscape, Foliage, Mesh Paint et des outils de sculpture de Modeling · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrushStrengthAdjustment" translate="yes">
+          <source>Brush Strength</source>
+          <target>Force du pinceau</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrushStrengthAdjustment###description" translate="yes">
+          <source>Brush strength of Landscape, Mesh Paint and Modeling sculpt tools · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Force du pinceau de Landscape, Mesh Paint et des outils de sculpture de Modeling · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrushFalloffAdjustment" translate="yes">
+          <source>Brush Falloff</source>
+          <target>Atténuation du pinceau</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.BrushFalloffAdjustment###description" translate="yes">
+          <source>Brush falloff of Landscape, Mesh Paint and Modeling sculpt tools · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Atténuation du pinceau de Landscape, Mesh Paint et des outils de sculpture de Modeling · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.SequencerScrubAdjustment" translate="yes">
+          <source>Timeline</source>
+          <target>Timeline</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightAdjustment" translate="yes">
+          <source>Light</source>
+          <target>Lumière</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.LightAdjustment###description" translate="yes">
+          <source>Intensity (×1.1 per tick), temperature (100 K per tick) or attenuation radius of the selected lights · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Intensité (×1,1 par cran), température (100 K par cran) ou rayon d'atténuation des lumières sélectionnées · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CineCameraAdjustment" translate="yes">
+          <source>Cine Camera</source>
+          <target>Caméra cinéma</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.CineCameraAdjustment###description" translate="yes">
+          <source>Focal length (1 mm per tick), aperture (one f-stop per tick) or manual focus distance of the selected cine cameras · needs the Editor Controls bridge plugin in Unreal</source>
+          <target>Focale (1 mm par cran), ouverture (un diaphragme par cran) ou distance de mise au point manuelle des caméras cinéma sélectionnées · nécessite le plugin Editor Controls Bridge dans Unreal</target>
+        </trans-unit>
         <trans-unit id="$UnrealEditorControls___Loupedeck.UnrealEditorControlsPlugin.NudgeAdjustment" translate="yes">
           <source>Nudge</source>
           <target>Décaler</target>
@@ -1001,6 +1157,10 @@
           <source>Build &amp; Status</source>
           <target>Build et état</target>
         </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___1C1E086F6368B033000F" translate="yes">
+          <source>Blueprint Debug</source>
+          <target>Débogage Blueprint</target>
+        </trans-unit>
         <trans-unit id="$UnrealEditorControls___GroupName___CEC352EB7B44A710000C" translate="yes">
           <source>Edit &amp; Files</source>
           <target>Édition et fichiers</target>
@@ -1008,6 +1168,10 @@
         <trans-unit id="$UnrealEditorControls___GroupName___45C25E9E2FA8C6F60007" translate="yes">
           <source>Windows</source>
           <target>Fenêtres</target>
+        </trans-unit>
+        <trans-unit id="$UnrealEditorControls___GroupName___34FC3533EF0FC4F80009" translate="yes">
+          <source>Sequencer</source>
+          <target>Sequencer</target>
         </trans-unit>
         <trans-unit id="$UnrealEditorControls___GroupName___CE30CB5E4221496F0010" translate="yes">
           <source>Transform &amp; Snap</source>

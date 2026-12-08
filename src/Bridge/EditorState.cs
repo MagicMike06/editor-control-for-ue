@@ -1,6 +1,7 @@
 namespace Loupedeck.UnrealEditorControlsPlugin
 {
     using System;
+    using System.Collections.Generic;
     using System.Globalization;
     using System.Text.Json;
 
@@ -32,6 +33,24 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         public Boolean Tracing { get; private init; }
         public Int32 Selected { get; private init; }
 
+        // Phase 4: Blueprint debugging, event counters for haptics, brushes, Sequencer, selected light and camera.
+        public Boolean Debugging { get; private init; }
+        public Int32 Breakpoints { get; private init; }
+        public Int32 Ensures { get; private init; }
+        public Int32 LightingBuilds { get; private init; }
+        public Int32 LightingFailures { get; private init; }
+        public Boolean Recording { get; private init; }
+        public String Brush { get; private init; }
+        public String Sequencer { get; private init; } = "none";
+        public Int32 SequencerFrame { get; private init; }
+        public Single? LightIntensity { get; private init; }
+        public Single? LightTemperature { get; private init; }
+        public Single? LightRadius { get; private init; }
+        public Single? CameraFocalLength { get; private init; }
+        public Single? CameraAperture { get; private init; }
+        public Single? CameraFocusDistance { get; private init; }
+        public IReadOnlySet<String> ActiveTools { get; private init; } = new HashSet<String>();
+
         public Boolean IsPlaying => this.Play != "none";
 
         public static EditorState Parse(JsonElement json) => new()
@@ -60,6 +79,22 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             Bookmarks = Int(json, "bookmarks"),
             Tracing = Bool(json, "tracing"),
             Selected = Int(json, "selected"),
+            Debugging = Bool(json, "debugging"),
+            Breakpoints = Int(json, "breakpoints"),
+            Ensures = Int(json, "ensures"),
+            LightingBuilds = Int(json, "lightingBuilds"),
+            LightingFailures = Int(json, "lightingFailures"),
+            Recording = Bool(json, "recording"),
+            Brush = Text(json, "brush"),
+            Sequencer = Text(json, "sequencer") ?? "none",
+            SequencerFrame = Int(json, "sequencerFrame"),
+            LightIntensity = Optional(json, "lightIntensity"),
+            LightTemperature = Optional(json, "lightTemperature"),
+            LightRadius = Optional(json, "lightRadius"),
+            CameraFocalLength = Optional(json, "cameraFocalLength"),
+            CameraAperture = Optional(json, "cameraAperture"),
+            CameraFocusDistance = Optional(json, "cameraFocusDistance"),
+            ActiveTools = Strings(json, "activeTools"),
         };
 
         // "0.25×", "1×", "1.5×"
@@ -77,12 +112,33 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         private static Single Float(JsonElement json, String name, Single fallback) =>
             json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number ? value.GetSingle() : fallback;
 
+        private static Single? Optional(JsonElement json, String name) =>
+            json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number ? value.GetSingle() : null;
+
+        private static HashSet<String> Strings(JsonElement json, String name)
+        {
+            var set = new HashSet<String>();
+            if (json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var item in value.EnumerateArray())
+                {
+                    if (item.ValueKind == JsonValueKind.String)
+                    {
+                        set.Add(item.GetString());
+                    }
+                }
+            }
+
+            return set;
+        }
+
         private static String Text(JsonElement json, String name) =>
             json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
     }
 
     public sealed record LevelItem(String Path, String Name);
 
-    // A project tool: Id is "fn:<class path>:<function>", "eub:<asset path>" or "euw:<asset path>".
+    // A project tool: Id is "fn:<class path>:<function>", "eub:<asset path>", "euw:<asset path>", "py:<script>",
+    // "cmd:<console command>" or "cvar:<console variable>".
     public sealed record ToolItem(String Id, String Label, String Group);
 }

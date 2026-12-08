@@ -91,7 +91,8 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             var icon = actionParameter == Up ? nameof(UndoCommand)
                 : actionParameter.StartsWith(GroupPrefix, StringComparison.Ordinal) ? nameof(ProjectToolsFolder)
                 : nameof(ProjectToolCommand);
-            return KeyRenderer.Draw(icon, KeyRenderer.Normal, this.GetCommandDisplayName(actionParameter, imageSize), imageSize);
+            var color = UnrealBridge.State?.ActiveTools.Contains(actionParameter) == true ? KeyRenderer.Active : KeyRenderer.Normal;
+            return KeyRenderer.Draw(icon, color, this.GetCommandDisplayName(actionParameter, imageSize), imageSize);
         }
 
         public override void RunCommand(String actionParameter)
@@ -118,15 +119,20 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         }
 
         private IReadOnlyList<ToolItem> _shown;
+        private String _active = "";
 
-        // Rebuild the buttons only when the list changes: state messages arrive up to 10 times a second.
+        // Rebuild the buttons only when the list changes: state messages arrive up to 10 times a second. Console
+        // toggles light up while on.
         private void OnBridgeChanged()
         {
             var tools = UnrealBridge.Tools;
-            if (ReferenceEquals(tools, this._shown))
+            var active = UnrealBridge.State?.ActiveTools is { } set ? String.Join(",", set.Order()) : "";
+            if (ReferenceEquals(tools, this._shown) && active == this._active)
             {
                 return;
             }
+
+            this._active = active;
 
             this._shown = tools;
             if (this._group != null && !tools.Any(t => t.Group == this._group))

@@ -20,7 +20,7 @@ Link between the Logi plugin (`src/`, C#) and the companion Unreal Editor plugin
 | `hello` | `protocol`, `token`, `pid`, `project`, `projectDir`, `engine` ("5.8.0"), `plugin` (bridge version) | first line |
 | `state` | see below | on connect, then whenever a field changes (at most 10 per second) |
 | `levels` | `items`: `[{"path":"/Game/Maps/Main","name":"Main"}]` | on connect, when map assets change, on `listLevels` |
-| `tools` | `items`: `[{"id":"fn:/Script/Mod.Class:Fn","label":"…","group":"…"}]` (also `eub:` / `euw:` asset ids) | on connect, after Live Coding / hot reload, when Editor Utility assets change, on `listTools` |
+| `tools` | `items`: `[{"id":"fn:/Script/Mod.Class:Fn","label":"…","group":"…"}]` (also `eub:` / `euw:` asset ids, `py:<script under Content/Python>`, `cmd:<console command>`, `cvar:<console variable>`) | on connect, after Live Coding / hot reload, when Editor Utility assets change, on `listTools` |
 | `recent` | `items`: `[{"path":"/Game/…/Asset.Asset","name":"Asset"}]`, most recent first | on connect and when an asset is opened in an editor |
 | `result` | `seq`, `ok`, `error` | answer to `command` when it could not run (`ok: false`) |
 
@@ -47,13 +47,22 @@ Link between the Logi plugin (`src/`, C#) and the companion Unreal Editor plugin
 | `bookmarks` | bit *n* set when bookmark *n* exists in the open level |
 | `tracing` | an Unreal Insights trace is running |
 | `selected` | number of selected actors |
+| `debugging` | a Blueprint breakpoint holds the game thread (the bridge keeps running from Slate meanwhile) |
+| `breakpoints`, `ensures` | Blueprint breakpoints hit, ensures failed, since the editor started |
+| `lightingBuilds`, `lightingFailures` | lighting builds that succeeded / failed since the editor started |
+| `recording` | Take Recorder is recording |
+| `activeTools` | ids of the console toggles (`cvar:`) whose variable has the On value |
+| `brush` | what the brush dials act on: the active interactive tool's name, `Landscape` or `Foliage`; absent otherwise |
+| `sequencer`, `sequencerFrame` | `stopped` / `playing` and the current display frame of the Sequencer opened last; absent without one |
+| `lightIntensity`, `lightTemperature` (0 when off), `lightRadius` | first selected actor with a light component |
+| `cameraFocalLength`, `cameraAperture`, `cameraFocusDistance` | first selected actor with a cine camera component |
 
 ## Plugin → editor
 
 | type | fields | effect |
 |---|---|---|
 | `command` | `id` ("Context.Command"), `seq` | runs the UI command through the editor's command lists, as its shortcut would; `LiveCoding.Compile` starts Live Coding |
-| `action` | `name`, `value` | `timeDilation` (set), `timeDilationStep` (±1 along 0.05 · 0.1 · 0.25 · 0.5 · 0.75 · 1 · 1.5 · 2 · 4 · 8), `cameraSpeedStep` (±1: 5 % of the speed slider's range), `cameraSpeed` (set the speed), `snap` (`position`/`rotation`/`scale`, toggles), `openTab` (tab id), `openLevel` (package path), `console` (console command), `resetErrors`, `runTool` (tool id), `openAsset` (object path), `nudgeX` / `nudgeY` / `nudgeZ` (grid steps, ±), `rotateYaw` / `rotatePitch` / `rotateRoll` (rotation-grid steps, ±), `trace` (toggles an Insights trace to a file) |
+| `action` | `name`, `value` | `timeDilation` (set), `timeDilationStep` (±1 along 0.05 · 0.1 · 0.25 · 0.5 · 0.75 · 1 · 1.5 · 2 · 4 · 8), `cameraSpeedStep` (±1: 5 % of the speed slider's range), `cameraSpeed` (set the speed), `snap` (`position`/`rotation`/`scale`, toggles), `openTab` (tab id), `openLevel` (package path), `console` (console command), `resetErrors`, `runTool` (tool id), `openAsset` (object path), `nudgeX` / `nudgeY` / `nudgeZ` (grid steps, ±), `rotateYaw` / `rotatePitch` / `rotateRoll` (rotation-grid steps, ±), `trace` (toggles an Insights trace to a file), `sequencer` (`TogglePlay`, `StepForward`, `StepBackward`, `StepToNextKey`, `StepToPreviousKey`, `SetKey`, `JumpToStart`, `JumpToEnd`), `sequencerScrub` (frames, ±), `brushSize` / `brushStrength` / `brushFalloff` (steps, ±), `lightIntensity` (×1.1 per step) / `lightTemperature` (100 K) / `lightRadius` (×1.1), `cameraFocalLength` (1 mm) / `cameraAperture` (one f-stop) / `cameraFocusDistance` (×1.1) on the selected actors, one undo step per message |
 | `listLevels` | | asks for a fresh `levels` message |
 | `listTools` | | asks for a fresh `tools` message |
 

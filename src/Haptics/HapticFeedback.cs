@@ -13,6 +13,11 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         public const String LiveCodingFailed = "liveCodingFailed";
         public const String ShadersCompiled = "shadersCompiled";
         public const String NewError = "newError";
+        public const String BreakpointHit = "breakpointHit";
+        public const String EnsureFailed = "ensureFailed";
+        public const String LightingBuilt = "lightingBuilt";
+        public const String LightingFailed = "lightingFailed";
+        public const String TakeRecorded = "takeRecorded";
         public const String Test = "testVibration";
 
         private static readonly TimeSpan ErrorCooldown = TimeSpan.FromSeconds(3);
@@ -33,6 +38,11 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             events.AddEvent(LiveCodingFailed, "Live Coding failed", "A Live Coding compile finished with errors");
             events.AddEvent(ShadersCompiled, "Shaders compiled", "Every pending shader finished compiling");
             events.AddEvent(NewError, "New error", "A new error appeared in the Output Log");
+            events.AddEvent(BreakpointHit, "Breakpoint hit", "A Blueprint breakpoint paused the game");
+            events.AddEvent(EnsureFailed, "Ensure failed", "An ensure failed in the editor or the game");
+            events.AddEvent(LightingBuilt, "Lighting built", "A lighting build finished");
+            events.AddEvent(LightingFailed, "Lighting build failed", "A lighting build failed");
+            events.AddEvent(TakeRecorded, "Take recorded", "Take Recorder finished a recording");
             events.AddEvent(Test, "Test vibration", "Sent by the Test Vibration action");
         }
 
@@ -101,6 +111,21 @@ namespace Loupedeck.UnrealEditorControlsPlugin
                 raise.Add(ShadersCompiled);
             }
 
+            if (now.LightingBuilds > before.LightingBuilds)
+            {
+                raise.Add(LightingBuilt);
+            }
+
+            if (now.LightingFailures > before.LightingFailures)
+            {
+                raise.Add(LightingFailed);
+            }
+
+            if (before.Recording && !now.Recording)
+            {
+                raise.Add(TakeRecorded);
+            }
+
             if (!isTarget)
             {
                 return;
@@ -113,6 +138,16 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             else if (before.IsPlaying && !now.IsPlaying)
             {
                 raise.Add(PlayStopped);
+            }
+
+            if (now.Breakpoints > before.Breakpoints)
+            {
+                raise.Add(BreakpointHit);
+            }
+
+            if (now.Ensures > before.Ensures)
+            {
+                raise.Add(EnsureFailed);
             }
 
             if (now.Errors > before.Errors && DateTime.UtcNow - this._lastErrorUtc > ErrorCooldown)

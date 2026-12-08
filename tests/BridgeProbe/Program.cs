@@ -188,6 +188,95 @@ try
         await Action("openAsset", "/Engine/BasicShapes/Cube.Cube");
         await Expect("opened asset in recent list", () => { lock (recent) return recent.FirstOrDefault() == "/Engine/BasicShapes/Cube.Cube"; }, 5);
 
+        // Phase 4: debugging and event state, console and Python tools, light and camera dials, Sequencer, brushes.
+        Check("state reports debugging", S("debugging") == "false");
+        Check("state reports recording", S("recording") == "false");
+        string Tool(string suffix) { lock (tools) return tools.FirstOrDefault(t => t.EndsWith(suffix)); }
+        bool Active(string id) => state?["activeTools"]?.AsArray().Any(t => t!.GetValue<string>() == id) == true;
+        double Num(string field) => state?[field] is JsonValue v ? v.GetValue<double>() : double.NaN;
+
+        Check("tools list has console command", Tool("cmd:stat fps") != null);
+        Check("tools list has console toggle", Tool("cvar:r.Shadow.Virtual.Enable") != null);
+        Check("tools list has Python tool", Tool("py:hello_tool.py") != null);
+        Check("untagged Python module not listed", Tool("helper_module.py") == null);
+
+        var vsm = Active("cvar:r.Shadow.Virtual.Enable");
+        await Action("runTool", "cvar:r.Shadow.Virtual.Enable");
+        await Expect("console toggle switches", () => Active("cvar:r.Shadow.Virtual.Enable") != vsm);
+        await Action("runTool", "cvar:r.Shadow.Virtual.Enable");
+        await Expect("console toggle switches back", () => Active("cvar:r.Shadow.Virtual.Enable") == vsm);
+        await Action("runTool", "py:hello_tool.py");
+
+        var ensures = Num("ensures");
+        await Action("console", "debug ensure");
+        await Expect("ensure counted", () => Num("ensures") > ensures, 5);
+
+        if (Tool(":SpawnLight") is { } spawnLight)
+        {
+            await Action("runTool", spawnLight);
+            await Expect("SpawnLight → light intensity in state", () => !double.IsNaN(Num("lightIntensity")));
+            var intensity = Num("lightIntensity");
+            await Action("lightIntensity", 2);
+            await Expect("light intensity ×1.21", () => Math.Abs(Num("lightIntensity") - intensity * 1.21) < intensity * 0.01);
+            await Action("lightTemperature", 1);
+            await Expect("light temperature on", () => Num("lightTemperature") > 0);
+            await Action("lightRadius", -1);
+            await Task.Delay(300);
+            for (var i = 0; i < 4; i++) await Command("GenericCommands.Undo");
+            await Expect("four undos remove the light", () => S("selected") == "0");
+        }
+        else Check("tools list has SpawnLight", false);
+
+        if (Tool(":SpawnCineCamera") is { } spawnCamera)
+        {
+            await Action("runTool", spawnCamera);
+            await Expect("SpawnCineCamera → focal length in state", () => !double.IsNaN(Num("cameraFocalLength")));
+            var focal = Num("cameraFocalLength");
+            await Action("cameraFocalLength", 5);
+            await Expect("focal length +5 mm", () => Math.Abs(Num("cameraFocalLength") - focal - 5) < 0.01);
+            var aperture = Num("cameraAperture");
+            await Action("cameraAperture", 1);
+            await Expect("aperture one stop up", () => Num("cameraAperture") > aperture);
+            var focus = Num("cameraFocusDistance");
+            await Action("cameraFocusDistance", 1);
+            await Expect("focus distance ×1.1", () => Num("cameraFocusDistance") > focus);
+            await Task.Delay(300);
+            for (var i = 0; i < 4; i++) await Command("GenericCommands.Undo");
+            await Expect("four undos remove the camera", () => S("selected") == "0");
+        }
+        else Check("tools list has SpawnCineCamera", false);
+
+        if (Tool(":OpenTestSequence") is { } openSequence)
+        {
+            Check("no Sequencer before", state?["sequencer"] == null);
+            await Action("runTool", openSequence);
+            await Expect("Sequencer open → stopped", () => S("sequencer") == "\"stopped\"", 10);
+            await Action("sequencer", "JumpToStart");
+            await Expect("jump to start → frame 0", () => S("sequencerFrame") == "0");
+            await Action("sequencerScrub", 5);
+            await Expect("scrub 5 → frame 5", () => S("sequencerFrame") == "5");
+            await Action("sequencer", "StepForward");
+            await Expect("step forward → frame 6", () => S("sequencerFrame") == "6");
+            await Action("sequencer", "TogglePlay");
+            await Expect("toggle play → playing", () => S("sequencer") == "\"playing\"");
+            await Action("sequencer", "TogglePlay");
+            await Expect("toggle play again → stopped", () => S("sequencer") == "\"stopped\"");
+        }
+        else Check("tools list has OpenTestSequence", false);
+
+        if (Tool(":LandscapeMode") is { } landscape)
+        {
+            Check("no brush outside brush modes", state?["brush"] == null);
+            await Action("runTool", landscape);
+            await Expect("Landscape mode → brush Landscape", () => S("brush") == "\"Landscape\"", 5);
+            await Action("brushSize", 2);
+            await Action("brushStrength", -1);
+            await Action("brushFalloff", 1);
+            await Task.Delay(300);
+            Check("brush actions keep the editor alive", state != null);
+        }
+        else Check("tools list has LandscapeMode", false);
+
         await Send(new { type = "listLevels" });
         await Task.Delay(500);
         lock (levels) Console.WriteLine($"levels: {string.Join(", ", levels)}");

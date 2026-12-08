@@ -5,57 +5,127 @@
     {
       "name": "Play & Build",
       "keys": [
-        "PlayCommand", "SimulateCommand", "StopCommand",
-        "PlayPauseCommand", "PossessEjectCommand", "LiveCodingCommand",
-        "UndoCommand", "RedoCommand", "SaveAllCommand"
+        "PlayCommand",
+        "SimulateCommand",
+        "StopCommand",
+        "PlayPauseCommand",
+        "PossessEjectCommand",
+        "LiveCodingCommand",
+        "UndoCommand",
+        "RedoCommand",
+        "SaveAllCommand"
       ]
     },
     {
       "name": "Transform",
       "keys": [
-        "SelectModeCommand", "TranslateModeCommand", "RotateModeCommand",
-        "ScaleModeCommand", "CoordSystemCommand", "ToggleSnapCommand",
-        "GridSizeDownCommand", "GridSizeUpCommand", "SnapToFloorCommand"
+        "SelectModeCommand",
+        "TranslateModeCommand",
+        "RotateModeCommand",
+        "ScaleModeCommand",
+        "CoordSystemCommand",
+        "ToggleSnapCommand",
+        "GridSizeDownCommand",
+        "GridSizeUpCommand",
+        "SnapToFloorCommand"
       ]
     },
     {
       "name": "Actors",
       "keys": [
-        "DuplicateCommand", "DeleteCommand", "GroupCommand",
-        "UngroupCommand", "FocusSelectedCommand", "ToggleVisibilityCommand",
-        "ShowAllCommand", "BrowseToAssetCommand", "EditAssetCommand"
+        "DuplicateCommand",
+        "DeleteCommand",
+        "GroupCommand",
+        "UngroupCommand",
+        "FocusSelectedCommand",
+        "ToggleVisibilityCommand",
+        "ShowAllCommand",
+        "BrowseToAssetCommand",
+        "EditAssetCommand"
       ]
     },
     {
       "name": "Viewport",
       "keys": [
-        "LitModeCommand", "UnlitModeCommand", "WireframeModeCommand",
-        "PerspectiveViewCommand", "TopViewCommand", "FrontViewCommand",
-        "GameViewCommand", "ImmersiveCommand", "RealtimeCommand"
+        "LitModeCommand",
+        "UnlitModeCommand",
+        "WireframeModeCommand",
+        "PerspectiveViewCommand",
+        "TopViewCommand",
+        "FrontViewCommand",
+        "GameViewCommand",
+        "ImmersiveCommand",
+        "RealtimeCommand"
       ]
     },
     {
       "name": "Live",
       "keys": [
-        "ErrorsCommand", "RecompileShadersCommand", "TimeDilationNormalCommand",
-        "AdvanceFrameCommand", "SlowDownCommand", "SpeedUpCommand",
-        "GridSnapCommand", "RotationSnapCommand", "ScaleSnapCommand"
+        "ErrorsCommand",
+        "RecompileShadersCommand",
+        "TimeDilationNormalCommand",
+        "AdvanceFrameCommand",
+        "SlowDownCommand",
+        "SpeedUpCommand",
+        "GridSnapCommand",
+        "RotationSnapCommand",
+        "ScaleSnapCommand"
+      ]
+    },
+    {
+      "name": "Debug",
+      "keys": [
+        "ToggleBreakpointCommand",
+        "ContinueExecutionCommand",
+        "StepOverCommand",
+        "StepIntoCommand",
+        "StepOutCommand",
+        "StopCommand",
+        "PlayCommand",
+        "ErrorsCommand",
+        "OutputLogCommand"
+      ]
+    },
+    {
+      "name": "Sequencer",
+      "keys": [
+        "SequencerPlayCommand",
+        "SequencerStepBackwardCommand",
+        "SequencerStepForwardCommand",
+        "SequencerPreviousKeyCommand",
+        "SequencerNextKeyCommand",
+        "SequencerSetKeyCommand",
+        "SequencerStartCommand",
+        "SequencerEndCommand",
+        "SaveAllCommand"
       ]
     },
     {
       "name": "Project",
       "keys": [
-        "ProjectToolsFolder", "RecentAssetsFolder", "LevelsFolder",
-        "LiveCodingCommand", "TraceCommand", "OpenAssetCommand",
-        "BrowseToAssetCommand", "ContentDrawerCommand", "SaveAllCommand"
+        "ProjectToolsFolder",
+        "RecentAssetsFolder",
+        "LevelsFolder",
+        "LiveCodingCommand",
+        "TraceCommand",
+        "OpenAssetCommand",
+        "BrowseToAssetCommand",
+        "ContentDrawerCommand",
+        "SaveAllCommand"
       ]
     },
     {
       "name": "Windows",
       "keys": [
-        "ContentDrawerCommand", "ContentBrowserCommand", "OutputLogCommand",
-        "ConsoleCommand", "OpenAssetCommand", "OpenLevelCommand",
-        "ProjectSettingsCommand", "EditorPreferencesCommand", "TabNavigationCommand"
+        "ContentDrawerCommand",
+        "ContentBrowserCommand",
+        "OutputLogCommand",
+        "ConsoleCommand",
+        "OpenAssetCommand",
+        "OpenLevelCommand",
+        "ProjectSettingsCommand",
+        "EditorPreferencesCommand",
+        "TabNavigationCommand"
       ]
     }
   ]

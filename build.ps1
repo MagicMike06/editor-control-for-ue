@@ -38,7 +38,9 @@ if (-not (Test-Path .venv)) {
     .venv/Scripts/python -m pip install -q -r requirements.txt
 }
 .venv/Scripts/python tools/build_icons.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 .venv/Scripts/python tools/build_profiles.py --sheet
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $env:PYTHONIOENCODING = 'utf-8'
 .venv/Scripts/python tools/build_xliff.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

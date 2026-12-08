@@ -125,6 +125,8 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         public const String Windows = "Windows";
         public const String Bookmarks = "Camera Bookmarks";
         public const String Folders = "Folders";
+        public const String Debug = "Blueprint Debug";
+        public const String Sequencer = "Sequencer";
         public const String Dials = "Dials";
     }
 }

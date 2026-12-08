@@ -5,13 +5,14 @@ MX Creative Dialpad), the **Actions Ring** and **Loupedeck** devices.
 
 ![Default profiles](docs/default-profiles.png)
 
-- **105 key actions and 11 dial actions**: Play and Simulate, Live Coding, views and view modes, transform tools and
-  snapping, actors, selection, camera bookmarks, files and editor windows.
-- **Ready-made profiles** for MX Keypad (7 pages), MX Creative Dialpad and the Actions Ring.
+- **118 key actions and 17 dial actions**: Play and Simulate, Live Coding, the Blueprint debugger, Sequencer, views and
+  view modes, transform tools and snapping, actors, selection, camera bookmarks, files and editor windows; dials for
+  Landscape, Foliage and sculpt brushes, the Sequencer timeline, and the selected lights and cine cameras.
+- **Ready-made profiles** for MX Keypad (9 pages), MX Creative Dialpad and the Actions Ring.
 - **Your shortcuts**: a shortcut you changed in Unreal's *Editor Preferences* is followed.
 - **Optional Unreal plugin, Editor Controls Bridge**: keys that show what the editor is doing, keys that work while
-  Unreal is in the background, folders for your levels, your project's own tools and recent assets, and MX Master 4
-  vibrations when the editor needs you.
+  Unreal is in the background, folders for your levels, your project's own tools (C++, Blueprint, Python, console)
+  and recent assets, and MX Master 4 vibrations when the editor needs you.
 - In English and French.
 
 ## Installing
@@ -46,6 +47,8 @@ The bridge is an editor-only module: nothing of it goes into a packaged game. It
 | Edit & Files | Undo, Redo, Cut, Copy, Paste, Save Level, Save All, New Level, Open Level, Open Asset |
 | Windows | Content Drawer, Content Browser, Console, Output Log, Project Settings, Preferences, Switch Tab, Fullscreen, Outliner¹, Details¹, World Settings¹, Place Actors¹, Output Log Tab¹, Message Log¹ |
 | Camera Bookmarks | Jump To Bookmark 0–9, Set Bookmark 0–9 (saved slots light up¹) |
+| Blueprint Debug | Toggle Breakpoint, Continue, Step Over, Step Into, Step Out (light up while a breakpoint holds the game¹) |
+| Sequencer | Play Sequence¹ (turns into Pause), Previous / Next Frame¹, Previous / Next Key¹, Set Key¹, Jump To Start¹, Jump To End¹ |
 | Folders | Levels¹ (the project's maps, the open one highlighted), Project Tools¹, Recent Assets¹ (assets opened lately) |
 | Project Tools | Project Tool¹: any tool of the project on its own key |
 
@@ -58,6 +61,10 @@ The bridge is an editor-only module: nothing of it goes into a packaged game. It
 | Time Dilation¹ | Slows down or speeds up the game while it plays |
 | Camera Speed¹ | Viewport camera speed |
 | Nudge X / Y / Z¹, Rotate Yaw / Pitch / Roll¹ | Moves or rotates the selected actors one grid step per tick; one undo step per turn |
+| Brush Size¹, Brush Strength¹, Brush Falloff¹ | Brush of the active Modeling or Mesh Paint tool, else Landscape, else Foliage (size only); shows what it acts on |
+| Timeline¹ | Scrubs the Sequencer one frame per tick and shows the frame; press to play or pause |
+| Light Intensity / Temperature / Radius¹ | Selected lights: intensity ×1.1, 100 K or radius ×1.1 per tick; shows the value |
+| Cine Camera Focal Length / Aperture / Focus¹ | Selected cine cameras: 1 mm, one f-stop or focus distance ×1.1 per tick; shows the value |
 
 ¹ Needs the Editor Controls Bridge in the project; without it the key is dimmed.
 
@@ -68,8 +75,8 @@ The bridge is an editor-only module: nothing of it goes into a packaged game. It
 | How a key acts | Sends the Unreal shortcut | Runs the editor command directly |
 | Unreal in the background | Keys do nothing | Keys act on the editor you used last |
 | Keyboard layout | Some punctuation shortcuts (`[`, `]`, `` ` ``) cannot be typed on AZERTY or QWERTZ | Not involved |
-| Keys | Fixed icons | Show the active tool, view mode, view, snapping, play / pause, Live Coding result, shaders left, errors, grid size, time dilation and saved bookmarks |
-| MX Master 4 | — | Vibrates when play starts or stops, Live Coding succeeds or fails, shaders finish compiling and a new error is logged |
+| Keys | Fixed icons | Show the active tool, view mode, view, snapping, play / pause, Live Coding result, shaders left, errors, grid size, time dilation, saved bookmarks, breakpoints and Sequencer playback |
+| MX Master 4 | — | Vibrates when play starts or stops, Live Coding succeeds or fails, shaders finish compiling, a new error is logged, a Blueprint breakpoint is hit, an ensure fails, a lighting build finishes or fails, and Take Recorder finishes a take |
 | Cycling dials | Keep their own position | Follow the editor |
 
 With several editors open, keys act on the one in front, or on the one used last while Unreal is in the background.
@@ -87,6 +94,9 @@ panel:
   ```
 
 - **Editor Utility Blueprints** with a `Run` function, and **Editor Utility Widgets** (opened as a tab), under `/Game`.
+- **Python scripts** under `Content/Python` with an `# EditorControlsAction: Label` comment.
+- **Console commands and variables** listed in *Project Settings › Plugins › Editor Controls*: a command runs on a
+  press (`stat unit`), a variable switches between two values and its key lights up while on.
 
 Each press is one undo step. See the [project tools guide](docs/project-tools.md).
 
@@ -104,6 +114,10 @@ Preferences → Keyboard Shortcuts*, the key sends yours; if you removed it, the
 - The first key press right after the editor starts can fall back to the shortcut while the viewport loads.
 - Labels drawn on live keys (*Stop*, *Resume*, *Compiling*…) and vibration event names are in English only.
 - Shortcuts set in *Project Settings* and the Live Coding shortcut setting are not read.
+- **Toggle Breakpoint** is a keystroke (F9): the Blueprint graph must have the focus. The other debugger keys work
+  from anywhere with the bridge.
+- **Foliage** takes only the Brush Size dial; Foliage paint density has no command to drive.
+- **Sequencer keys** act on the Sequencer opened last.
 - Tested with Unreal Engine 5.8 on Windows. The bridge needs Unreal Engine 5.7 or later; macOS is untested.
 
 ## Building from source

@@ -46,6 +46,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         private static readonly UnrealKey F7 = K(VirtualKeyCode.F7, "F7");
         private static readonly UnrealKey F8 = K(VirtualKeyCode.F8, "F8");
         private static readonly UnrealKey F9 = K(VirtualKeyCode.F9, "F9");
+        private static readonly UnrealKey F10 = K(VirtualKeyCode.F10, "F10");
         private static readonly UnrealKey F11 = K(VirtualKeyCode.F11, "F11");
 
         private static readonly UnrealKey Two = K(VirtualKeyCode.Key2, "2");
@@ -173,6 +174,14 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         public static readonly UnrealShortcut Fullscreen = New("MainFrame.ToggleFullscreen", F11, Shift);
 
         // Raw keys for lists (Outliner, Content Browser)
+        // Blueprint debugging. The breakpoint command belongs to the Blueprint graph, out of the bridge's reach: always a
+        // keystroke, with the graph focused.
+        public static readonly UnrealShortcut ToggleBreakpoint = new("GraphEditor.ToggleBreakpoint", new UnrealChord(F9), "in a Blueprint graph", viaBridge: false);
+        public static readonly UnrealShortcut ContinueExecution = New("PlayWorld.ContinueExecution", F10, Alt | Shift, "at a breakpoint");
+        public static readonly UnrealShortcut StepInto = New("PlayWorld.StepInto", F11, note: "at a breakpoint");
+        public static readonly UnrealShortcut StepOver = New("PlayWorld.StepOver", F10, note: "at a breakpoint");
+        public static readonly UnrealShortcut StepOut = New("PlayWorld.StepOut", F11, Alt | Shift, "at a breakpoint");
+
         public static readonly UnrealShortcut ArrowUp = new("Key.Up", new UnrealChord(Up), rebindable: false, viaBridge: false);
         public static readonly UnrealShortcut ArrowDown = new("Key.Down", new UnrealChord(Down), rebindable: false, viaBridge: false);
 

@@ -75,13 +75,17 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             }
 
             var available = UnrealBridge.Connected && UnrealBridge.Tools.Any(t => t.Id == tool.Id);
-            return KeyRenderer.Draw(nameof(ProjectToolCommand), available ? KeyRenderer.Normal : KeyRenderer.Dim, tool.Label, imageSize);
+            var color = !available ? KeyRenderer.Dim
+                : UnrealBridge.State?.ActiveTools.Contains(tool.Id) == true ? KeyRenderer.Active
+                : KeyRenderer.Normal;
+            return KeyRenderer.Draw(nameof(ProjectToolCommand), color, tool.Label, imageSize);
         }
 
         private void OnBridgeChanged()
         {
             var tools = UnrealBridge.Tools;
-            var drawn = $"{UnrealBridge.Connected}|{tools.GetHashCode()}";
+            var active = UnrealBridge.State?.ActiveTools;
+            var drawn = $"{UnrealBridge.Connected}|{tools.GetHashCode()}|{(active == null ? "" : String.Join(",", active.Order()))}";
             if (drawn != this._drawn)
             {
                 this._drawn = drawn;

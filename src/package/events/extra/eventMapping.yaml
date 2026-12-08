@@ -12,5 +12,15 @@ haptics:
     DEFAULT: jingle
   newError:
     DEFAULT: knock
+  breakpointHit:
+    DEFAULT: ringing
+  ensureFailed:
+    DEFAULT: mad
+  lightingBuilt:
+    DEFAULT: firework
+  lightingFailed:
+    DEFAULT: angry_alert
+  takeRecorded:
+    DEFAULT: wave
   testVibration:
     DEFAULT: happy_alert

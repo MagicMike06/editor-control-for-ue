@@ -74,6 +74,8 @@ def display_names() -> dict:
         names.update(re.findall(r'public (\w+)\(\)\s*:\s*base\(\s*\n\s*"([^"]+)"', text))
         names.update(re.findall(r'public (\w+)\(\)\s*\{\s*this\.DisplayName = "([^"]+)"', text))
         names.update(re.findall(r'public (\w+)\(\)\s*:\s*base\(displayName: "([^"]+)"', text))
+        # Time dilation presets: base(0.25f) -> "Time Dilation 0.25×" (TimeDilationPresetCommand)
+        names.update((cls, f"Time Dilation {float(value):g}×") for cls, value in re.findall(r'public (\w+)\(\)\s*:\s*base\(([\d.]+)f\)', text))
     return names
 
 

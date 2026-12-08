@@ -1,14 +1,20 @@
-// Phase 3 features of the bridge: project tools, recent assets, nudging the selection, Unreal Insights trace.
+// Phase 3 features of the bridge: project tools (with the Python scripts and console commands of phase 4), recent
+// assets, nudging the selection, Unreal Insights trace.
 #include "EditorBridge.h"
 
 #include "AssetRegistry/IAssetRegistry.h"
 #include "Editor.h"
 #include "EditorControlsBridgeLog.h"
+#include "EditorControlsBridgeSettings.h"
 #include "EditorUtilityBlueprint.h"
 #include "EditorUtilitySubsystem.h"
 #include "EditorUtilityWidgetBlueprint.h"
 #include "Engine/Selection.h"
 #include "GameFramework/Actor.h"
+#include "HAL/FileManager.h"
+#include "HAL/IConsoleManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "Misc/ConfigCacheIni.h"
 #include "ProfilingDebugging/TraceAuxiliary.h"
 #include "ScopedTransaction.h"
@@ -27,6 +33,16 @@ namespace
 	const TCHAR* FunctionPrefix = TEXT("fn:");
 	const TCHAR* UtilityPrefix = TEXT("eub:");
 	const TCHAR* WidgetPrefix = TEXT("euw:");
+	const TCHAR* PythonPrefix = TEXT("py:");
+	const TCHAR* CommandPrefix = TEXT("cmd:");
+	const TCHAR* TogglePrefix = TEXT("cvar:");
+
+	// A Python script of Content/Python becomes a tool with these comments in its first lines:
+	//   # EditorControlsAction: Label
+	//   # EditorControlsGroup: Group
+	const TCHAR* PythonActionTag = TEXT("# EditorControlsAction:");
+	const TCHAR* PythonGroupTag = TEXT("# EditorControlsGroup:");
+	constexpr int32 PythonHeaderLines = 30;
 
 	const TCHAR* RecentSection = TEXT("EditorControlsBridge");
 	const TCHAR* RecentKey = TEXT("RecentAssets");
@@ -104,6 +120,7 @@ void FEditorBridge::SendTools()
 	};
 	AddAssets(UEditorUtilityBlueprint::StaticClass(), UtilityPrefix, TEXT("Editor Utilities"));
 	AddAssets(UEditorUtilityWidgetBlueprint::StaticClass(), WidgetPrefix, TEXT("Editor Widgets"));
+	SendScriptTools(Items);
 
 	const TSharedRef<FJsonObject> Message = MakeShared<FJsonObject>();
 	Message->SetStringField(TEXT("type"), TEXT("tools"));
@@ -113,6 +130,11 @@ void FEditorBridge::SendTools()
 
 void FEditorBridge::RunTool(const FString& Id)
 {
+	if (RunScriptTool(Id))
+	{
+		return;
+	}
+
 	if (Id.StartsWith(FunctionPrefix))
 	{
 		FString ClassPath, FunctionName;
@@ -158,6 +180,131 @@ void FEditorBridge::RunTool(const FString& Id)
 	{
 		Utilities->TryRun(Asset);
 	}
+}
+
+// Python scripts of Content/Python (when the Python Editor Script Plugin is on) and the console commands and toggles
+// of Project Settings › Plugins › Editor Controls.
+void FEditorBridge::SendScriptTools(TArray<TSharedPtr<FJsonValue>>& Items)
+{
+	if (FModuleManager::Get().IsModuleLoaded(TEXT("PythonScriptPlugin")))
+	{
+		const FString Root = FPaths::ProjectContentDir() / TEXT("Python");
+		TArray<FString> Files;
+		IFileManager::Get().FindFilesRecursive(Files, *Root, TEXT("*.py"), true, false);
+		Files.Sort();
+		for (const FString& File : Files)
+		{
+			TArray<FString> Lines;
+			FFileHelper::LoadFileToStringArray(Lines, *File);
+			FString Label, Group = TEXT("Python");
+			for (int32 i = 0; i < FMath::Min(Lines.Num(), PythonHeaderLines); ++i)
+			{
+				const FString Line = Lines[i].TrimStartAndEnd();
+				if (Line.StartsWith(PythonActionTag)) { Label = Line.Mid(FCString::Strlen(PythonActionTag)).TrimStartAndEnd(); }
+				else if (Line.StartsWith(PythonGroupTag)) { Group = Line.Mid(FCString::Strlen(PythonGroupTag)).TrimStartAndEnd(); }
+			}
+
+			if (!Label.IsEmpty())
+			{
+				FString Relative = File;
+				FPaths::MakePathRelativeTo(Relative, *(Root + TEXT("/")));
+				Items.Add(MakeShared<FJsonValueObject>(Item(FString(PythonPrefix) + Relative, Label, Group)));
+			}
+		}
+	}
+
+	const UEditorControlsBridgeSettings* Settings = GetDefault<UEditorControlsBridgeSettings>();
+	for (const FEditorControlsConsoleCommand& Command : Settings->ConsoleCommands)
+	{
+		if (!Command.Command.IsEmpty())
+		{
+			const FString Label = Command.Label.IsEmpty() ? Command.Command : Command.Label;
+			Items.Add(MakeShared<FJsonValueObject>(Item(FString(CommandPrefix) + Command.Command, Label, Command.Group)));
+		}
+	}
+
+	for (const FEditorControlsConsoleToggle& Toggle : Settings->ConsoleToggles)
+	{
+		if (!Toggle.Variable.IsEmpty())
+		{
+			const FString Label = Toggle.Label.IsEmpty() ? Toggle.Variable : Toggle.Label;
+			Items.Add(MakeShared<FJsonValueObject>(Item(FString(TogglePrefix) + Toggle.Variable, Label, Toggle.Group)));
+		}
+	}
+}
+
+bool FEditorBridge::RunScriptTool(const FString& Id)
+{
+	if (Id.StartsWith(PythonPrefix))
+	{
+		const FString Relative = Id.Mid(FCString::Strlen(PythonPrefix));
+		const FString File = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Python") / Relative);
+		if (Relative.Contains(TEXT("..")) || !FPaths::FileExists(File) || !FModuleManager::Get().IsModuleLoaded(TEXT("PythonScriptPlugin")))
+		{
+			UE_LOG(LogEditorControlsBridge, Warning, TEXT("Tool %s is not in this project"), *Id);
+			return true;
+		}
+
+		FScopedTransaction Transaction(FText::Format(LOCTEXT("RunScript", "Run {0}"), FText::FromString(FPaths::GetBaseFilename(File))));
+		RunConsoleCommand(FString::Printf(TEXT("py \"%s\""), *File));
+		return true;
+	}
+
+	const UEditorControlsBridgeSettings* Settings = GetDefault<UEditorControlsBridgeSettings>();
+	if (Id.StartsWith(CommandPrefix))
+	{
+		const FString Command = Id.Mid(FCString::Strlen(CommandPrefix));
+		if (Settings->ConsoleCommands.ContainsByPredicate([&](const FEditorControlsConsoleCommand& C) { return C.Command == Command; }))
+		{
+			RunConsoleCommand(Command);
+		}
+		return true;
+	}
+
+	if (Id.StartsWith(TogglePrefix))
+	{
+		const FString Name = Id.Mid(FCString::Strlen(TogglePrefix));
+		const FEditorControlsConsoleToggle* Toggle = Settings->ConsoleToggles.FindByPredicate([&](const FEditorControlsConsoleToggle& T) { return T.Variable == Name; });
+		IConsoleVariable* Variable = Toggle ? IConsoleManager::Get().FindConsoleVariable(*Name) : nullptr;
+		if (Variable)
+		{
+			const FString& Value = Variable->GetString() == Toggle->OnValue ? Toggle->OffValue : Toggle->OnValue;
+			UE_LOG(LogEditorControlsBridge, Log, TEXT("%s = %s (from Logi Options+)"), *Name, *Value);
+			Variable->Set(*Value, ECVF_SetByConsole);
+		}
+		else
+		{
+			UE_LOG(LogEditorControlsBridge, Warning, TEXT("Console variable %s does not exist"), *Name);
+		}
+		return true;
+	}
+
+	return false;
+}
+
+UEditorControlsBridgeSettings::UEditorControlsBridgeSettings()
+{
+	// Examples, replaced by the project's own lists once they are saved.
+	const auto AddCommand = [this](const TCHAR* Label, const TCHAR* Command)
+	{
+		FEditorControlsConsoleCommand& Entry = ConsoleCommands.AddDefaulted_GetRef();
+		Entry.Label = Label;
+		Entry.Group = TEXT("Stats");
+		Entry.Command = Command;
+	};
+	AddCommand(TEXT("Stat FPS"), TEXT("stat fps"));
+	AddCommand(TEXT("Stat Unit"), TEXT("stat unit"));
+	AddCommand(TEXT("Stat GPU"), TEXT("stat gpu"));
+
+	const auto AddToggle = [this](const TCHAR* Label, const TCHAR* Variable)
+	{
+		FEditorControlsConsoleToggle& Entry = ConsoleToggles.AddDefaulted_GetRef();
+		Entry.Label = Label;
+		Entry.Group = TEXT("Rendering");
+		Entry.Variable = Variable;
+	};
+	AddToggle(TEXT("Nanite"), TEXT("r.Nanite"));
+	AddToggle(TEXT("Virtual Shadows"), TEXT("r.Shadow.Virtual.Enable"));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

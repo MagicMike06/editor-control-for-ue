@@ -177,10 +177,13 @@ FEditorBridge::FEditorBridge()
 		PatchHandle = LiveCoding->GetOnPatchCompleteDelegate().AddLambda([this] { bLiveCodingPatched = true; });
 	}
 #endif
+
+	StartLive();
 }
 
 FEditorBridge::~FEditorBridge()
 {
+	StopLive();
 	FTSTicker::GetCoreTicker().RemoveTicker(TickHandle);
 	FCoreUObjectDelegates::ReloadCompleteDelegate.Remove(ReloadHandle);
 	if (UAssetEditorSubsystem* Editors = GEditor ? GEditor->GetEditorSubsystem<UAssetEditorSubsystem>() : nullptr)
@@ -378,6 +381,7 @@ void FEditorBridge::RunAction(const FString& Name, const TSharedPtr<FJsonValue>&
 	else if (Name == TEXT("rotatePitch")) { RotateSelection(1, static_cast<int32>(Number)); }
 	else if (Name == TEXT("rotateRoll")) { RotateSelection(2, static_cast<int32>(Number)); }
 	else if (Name == TEXT("trace")) { ToggleTrace(); }
+	else if (RunLiveAction(Name, Number, Text)) {}
 	else { UE_LOG(LogEditorControlsBridge, Verbose, TEXT("Unknown action %s"), *Name); }
 }
 
@@ -593,6 +597,8 @@ TSharedRef<FJsonObject> FEditorBridge::BuildState()
 	{
 		State->SetStringField(TEXT("level"), World->GetMapName());
 	}
+
+	AddLiveState(State);
 
 	return State;
 }

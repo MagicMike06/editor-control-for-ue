@@ -16,4 +16,18 @@ public:
 
 	UFUNCTION(meta = (EditorControlsAction = "Spawn Cube", EditorControlsGroup = "Level"))
 	static void SpawnCube();
+
+	UFUNCTION(meta = (EditorControlsAction = "Spawn Light", EditorControlsGroup = "Level"))
+	static void SpawnLight();
+
+	UFUNCTION(meta = (EditorControlsAction = "Spawn Cine Camera", EditorControlsGroup = "Level"))
+	static void SpawnCineCamera();
+
+	// Opens a new, unsaved Level Sequence in Sequencer (for the Sequencer keys).
+	UFUNCTION(meta = (EditorControlsAction = "Open Test Sequence", EditorControlsGroup = "Debug"))
+	static void OpenTestSequence();
+
+	// Switches the level editor to Landscape mode (for the brush dials).
+	UFUNCTION(meta = (EditorControlsAction = "Landscape Mode", EditorControlsGroup = "Debug"))
+	static void LandscapeMode();
 };
