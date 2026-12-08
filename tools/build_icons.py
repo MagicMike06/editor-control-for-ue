@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ICONS = ROOT / "icons"
 PACKAGE = ROOT / "src" / "package"
 NAMESPACE = "Loupedeck.UnrealEditorControlsPlugin"
-PLUGIN_ICON = "adjustments-horizontal"
+PLUGIN_ICON = ICONS / "plugin-icon.svg"  # original artwork, as the Marketplace requires
 
 # Tabler's invisible 24x24 frame: Options+ would draw it as a solid square.
 FRAME = re.compile(r'\s*<path[^>]*d="M0 0h24v24H0z"[^>]*/>')
@@ -57,18 +57,6 @@ def render(svg: str, size: int) -> Image.Image:
     return Image.open(io.BytesIO(bytes(png))).convert("RGBA")
 
 
-def plugin_icon(glyph: str) -> Image.Image:
-    """Dark rounded tile with the white glyph: reads on both the light and dark Options+ themes."""
-    inner = re.sub(r"^<svg[^>]*>|</svg>$", "", recolor(glyph, "#FFFFFF", 24).strip())
-    svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">'
-        '<rect x="8" y="8" width="240" height="240" rx="52" fill="#16161A"/>'
-        '<rect x="8" y="8" width="240" height="240" rx="52" fill="none" stroke="#3A3A44" stroke-width="4"/>'
-        f'<g transform="translate(48 48) scale(6.6667)">{inner}</g></svg>'
-    )
-    return render(svg, 256)
-
-
 def main() -> int:
     targets = {"actionicons": ("#FFFFFF", 100), "actionsymbols": ("#000000", 24)}
     for folder in targets:
@@ -93,7 +81,7 @@ def main() -> int:
                 (PACKAGE / folder / name).write_text(recolor(glyph, color, size), encoding="utf-8")
 
     (PACKAGE / "metadata").mkdir(parents=True, exist_ok=True)
-    plugin_icon(outline(PLUGIN_ICON)).save(PACKAGE / "metadata" / "Icon256x256.png")
+    render(PLUGIN_ICON.read_text(encoding="utf-8"), 256).save(PACKAGE / "metadata" / "Icon256x256.png")
 
     print(f"{len(entries) - len(missing)} action icons -> {PACKAGE.relative_to(ROOT)}/actionicons + actionsymbols")
     if missing:

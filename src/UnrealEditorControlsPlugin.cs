@@ -31,7 +31,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
             this._haptics.Register();
             UnrealBridge.Changed += this._haptics.OnBridgeChanged;
             UnrealBridge.Changed += this.UpdateStatus;
-            UnrealBridge.Start(() => this.ClientApplication.IsActive());
+            UnrealBridge.Start(UnrealEditorControlsApplication.IsEditorInFront);
             this._statusTimer = new Timer(this.OnStatusTimer, null, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(5));
         }
 
@@ -52,7 +52,7 @@ namespace Loupedeck.UnrealEditorControlsPlugin
         // Shown in Options+ next to the plugin: the connected project, or a hint about the bridge plugin.
         private void UpdateStatus()
         {
-            if (UnrealBridge.Count > 0 || !this.ClientApplication.IsRunning())
+            if (UnrealBridge.Count > 0 || !UnrealEditorControlsApplication.IsEditorRunning())
             {
                 this._withoutBridgeSinceUtc = null;
                 var project = UnrealBridge.Project;

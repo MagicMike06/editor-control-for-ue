@@ -7,24 +7,20 @@ name: UnrealEditorControls
 displayName: Editor Controls for Unreal
 
 description: >
-  Unreal Editor actions with icons for MX Creative Console, Actions Ring and Loupedeck devices —
-  Play / Simulate, Live Coding, the Blueprint debugger, Sequencer, viewport views and view modes,
-  transform tools and snapping, actors, selection, camera bookmarks, files and editor windows; dials for
-  brushes, the Sequencer timeline, lights and cine cameras. Follows the shortcuts you set in Unreal.
-  Ready-made profiles for MX Keypad, MX Creative Dialpad and the Actions Ring. With the optional
-  Editor Controls Bridge plugin in your project, keys show live editor state and work while Unreal is
-  in the background, folders list your levels, your project's tools (C++, Blueprint, Python, console)
-  and recent assets, dials nudge and rotate actors, and MX Master 4 vibrates on play, Live Coding,
-  shaders, errors, breakpoints, ensures, lighting builds and recorded takes.
+  Control the Unreal Editor from MX Creative Console, the Actions Ring and Loupedeck devices. 118 key actions
+  and 17 dial actions cover Play, Live Coding, the Blueprint debugger, Sequencer, views, transform and
+  snapping, actors, brushes, lights and cameras, with ready-made profiles. Follows your own Unreal shortcuts.
+  Requires Unreal Engine 5 on Windows. The optional free Editor Controls Bridge plugin for Unreal adds live
+  key states, background control, project tools and MX Master 4 haptics.
 
 pluginFileName: UnrealEditorControlsPlugin.dll
 
-version: 0.4.0
+version: 0.4.1
 
 author: Michael ATTIAS
 
+# Windows only: the plugin is built and tested with Unreal Engine on Windows.
 pluginFolderWin: bin
-pluginFolderMac: bin
 
 supportedDevices:
     - LoupedeckCtFamily
@@ -41,7 +37,6 @@ pluginCapabilities:
 # How Options+ recognizes an installed Unreal Editor.
 applicationPatterns:
     processNamePattern: ^(UnrealEditor|UE4Editor)$
-    bundleNamePattern: ^com\.epicgames\.UnrealEditor$
     executablePathPattern: \\Binaries\\Win64\\(UnrealEditor|UE4Editor)\.exe$
 
 # 6.4 is the first Logi Plugin Service on .NET 10.

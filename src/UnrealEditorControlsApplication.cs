@@ -1,6 +1,7 @@
 namespace Loupedeck.UnrealEditorControlsPlugin
 {
     using System;
+    using System.Diagnostics;
     using System.IO;
     using System.Linq;
 
@@ -11,13 +12,47 @@ namespace Loupedeck.UnrealEditorControlsPlugin
 
         private Boolean? _installed;
 
-        protected override String[] GetProcessNames() => new[] { "UnrealEditor", "UE4Editor" };
+        private static readonly String[] ProcessNames = { "UnrealEditor", "UE4Editor" };
+
+        protected override String[] GetProcessNames() => ProcessNames;
+
+        // An Unreal Editor process is running.
+        public static Boolean IsEditorRunning() => ProcessNames.Any(name =>
+        {
+            var processes = Process.GetProcessesByName(name);
+            foreach (var process in processes)
+            {
+                process.Dispose();
+            }
+
+            return processes.Length > 0;
+        });
+
+        // The frontmost window belongs to an Unreal Editor.
+        public static Boolean IsEditorInFront()
+        {
+            var pid = Foreground.ProcessId;
+            if (pid == 0)
+            {
+                return false;
+            }
+
+            try
+            {
+                using var process = Process.GetProcessById(pid);
+                return ProcessNames.Contains(process.ProcessName, StringComparer.OrdinalIgnoreCase);
+            }
+            catch (ArgumentException)
+            {
+                return false; // the process just exited
+            }
+        }
 
         protected override String GetBundleName() => BundleId;
 
         // Options+ lists the app under "Supported applications" only when this reports Installed.
         public override ClientApplicationStatus GetApplicationStatus() =>
-            (this._installed ??= FindInstalledEngine()) || this.IsRunning()
+            (this._installed ??= FindInstalledEngine()) || IsEditorRunning()
                 ? ClientApplicationStatus.Installed
                 : ClientApplicationStatus.NotInstalled;
 

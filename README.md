@@ -134,4 +134,5 @@ project is not affiliated with either.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). See also the [end user license agreement](EULA.md) and the [privacy statement](PRIVACY.md): the
+plugin collects no data.

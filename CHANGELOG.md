@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.1
+
+Prepared for the Logitech Marketplace.
+
+- New original plugin icon.
+- The package declares Windows only, the platform it is tested on.
+- Shorter package description (Marketplace limit of 500 characters).
+- Developer EULA (`EULA.md`) and privacy statement (`PRIVACY.md`).
+- Unreal Editor detection without undocumented PluginApi members.
+
 ## 0.4.0
 
 First public release.

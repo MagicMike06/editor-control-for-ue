@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
-	"Version": 4,
-	"VersionName": "0.4.0",
+	"Version": 5,
+	"VersionName": "0.4.1",
 	"FriendlyName": "Editor Controls Bridge",
 	"Description": "Connects the Unreal Editor to the Editor Controls for Unreal plugin of Logi Options+ (MX Creative Console, Actions Ring): live key states, background control and haptics. Editor only; local connection on 127.0.0.1.",
 	"Category": "Editor",
